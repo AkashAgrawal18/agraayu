@@ -5,9 +5,12 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  // Change this to your real domain before deploying — it drives canonical URLs,
-  // hreflang alternates, the sitemap and Open Graph image URLs.
-  site: 'https://www.agraayu.com',
+  // Drives canonical URLs, hreflang alternates, the sitemap and Open Graph URLs.
+  //
+  // Set the SITE_URL environment variable in your host's dashboard when you
+  // attach a real domain — no code change needed. Until then this falls back to
+  // the free Cloudflare Pages subdomain.
+  site: process.env.SITE_URL ?? 'https://agraayu.pages.dev',
 
   // Directory-style output (`/services/index.html`). `localize()` in
   // src/i18n/utils.ts emits matching trailing slashes so links, canonicals and

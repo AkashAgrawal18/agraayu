@@ -210,17 +210,53 @@ with a `fetch()` to your endpoint — nothing else in the site depends on it.
 
 The build output in `dist/` is plain static files and works on any host.
 
-- **Netlify** — build `npm run build`, publish `dist`.
-- **Vercel** — auto-detected; no configuration needed.
-- **Cloudflare Pages** — build `npm run build`, output `dist`.
-- **Any web server** — copy `dist/` to the web root.
+### Cloudflare Pages (what this is set up for)
 
-The site is built with `trailingSlash: 'always'`, so `/services/` is the canonical URL.
+| Setting | Value |
+|---|---|
+| Framework preset | Astro |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Node version | from `.nvmrc` (22) |
+
+Connect the GitHub repo once and every push to `main` redeploys automatically. The free
+plan has unlimited bandwidth and unlimited custom domains, and permits commercial use.
+
+Other hosts: **Netlify** — same build command and output directory. **Any web server** —
+copy `dist/` to the web root.
+
+> **A note on Vercel and GitHub Pages.** Vercel's free Hobby plan is licensed for
+> non-commercial use only, so a clinic site does not qualify. GitHub Pages cannot serve
+> from a private repository without a paid GitHub plan.
+
+### The site URL
+
+`site` in `astro.config.mjs` reads the **`SITE_URL`** environment variable and falls back
+to the Pages subdomain:
+
+```js
+site: process.env.SITE_URL ?? 'https://agraayu.pages.dev',
+```
+
+When you attach a real domain, set `SITE_URL` in the host's environment variables
+(Cloudflare: *Settings → Environment variables → Production*) and redeploy. Canonical
+URLs, hreflang tags, the sitemap and Open Graph URLs all follow — there is no second place
+to edit, because `src/pages/robots.txt.ts` generates `robots.txt` from the same value.
+
+### Headers
+
+`public/_headers` sets security headers and caching rules at the edge — hashed assets in
+`/_astro/` are cached for a year, HTML always revalidates so content edits go live at
+once. Cloudflare Pages and Netlify both read this file; it has no effect in `npm run dev`.
+
+### Trailing slashes
+
+The site builds with `trailingSlash: 'always'`, so `/services/` is the canonical URL.
 Internal links, `<link rel="canonical">` and hreflang tags all match, which avoids a
 redirect on every navigation. If you change that setting, change it in `astro.config.mjs`
-and it will flow through `localize()` in `src/i18n/utils.ts` automatically.
+and it flows through `localize()` in `src/i18n/utils.ts` automatically.
 
-`dist/404.html` is served as the not-found page by all three hosts above.
+`dist/404.html` is served as the not-found page by Cloudflare Pages and Netlify.
 
 ---
 
