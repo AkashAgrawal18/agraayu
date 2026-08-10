@@ -36,6 +36,16 @@ const errors = {
 
 const fieldClass =
   'w-full rounded-xl border border-border-soft bg-bg px-4 py-3 text-text placeholder:text-text-subtle transition-colors focus:border-brand focus:outline-none';
+
+/**
+ * Selects drop the native arrow and get our own chevron instead, so it matches
+ * the icon set and sits on the same optical grid in both themes. The
+ * `select-field` class is also the hook for the rounded option list in
+ * `global.css` (see the `appearance: base-select` block).
+ */
+const selectClass = `${fieldClass} select-field cursor-pointer appearance-none pr-11`;
+const chevronClass =
+  'pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-text-muted';
 const labelClass = 'mb-2 flex items-baseline gap-2 text-sm font-medium text-text';
 const optionalClass = 'text-xs font-normal text-text-subtle';
 const errorClass = 'mt-1.5 hidden text-sm text-terracotta';
@@ -104,16 +114,19 @@ const genericWhatsapp = whatsappUrl(
         {t('appointment.form.service')}
         <span class={optionalClass}>({t('appointment.form.required')})</span>
       </label>
-      <select id="bf-service" name="service" required class={fieldClass}>
-        <option value="">{t('appointment.form.servicePlaceholder')}</option>
-        {
-          services.map((service) => (
-            <option value={pick(service.name, lang)} selected={preselect === service.slug}>
-              {pick(service.name, lang)}
-            </option>
-          ))
-        }
-      </select>
+      <div class="relative">
+        <select id="bf-service" name="service" required class={selectClass}>
+          <option value="">{t('appointment.form.servicePlaceholder')}</option>
+          {
+            services.map((service) => (
+              <option value={pick(service.name, lang)} selected={preselect === service.slug}>
+                {pick(service.name, lang)}
+              </option>
+            ))
+          }
+        </select>
+        <Icon name="chevronDown" size={18} class={chevronClass} />
+      </div>
       <p class={errorClass} data-error-for="service" role="alert"></p>
     </div>
 
@@ -122,14 +135,17 @@ const genericWhatsapp = whatsappUrl(
         {t('appointment.form.doctor')}
         <span class={optionalClass}>({t('appointment.form.optional')})</span>
       </label>
-      <select id="bf-doctor" name="doctor" class={fieldClass}>
-        <option value="">{t('appointment.form.doctorAny')}</option>
-        {
-          doctors.map((doctor) => (
-            <option value={pick(doctor.name, lang)}>{pick(doctor.name, lang)}</option>
-          ))
-        }
-      </select>
+      <div class="relative">
+        <select id="bf-doctor" name="doctor" class={selectClass}>
+          <option value="">{t('appointment.form.doctorAny')}</option>
+          {
+            doctors.map((doctor) => (
+              <option value={pick(doctor.name, lang)}>{pick(doctor.name, lang)}</option>
+            ))
+          }
+        </select>
+        <Icon name="chevronDown" size={18} class={chevronClass} />
+      </div>
     </div>
 
     <div>
@@ -145,14 +161,21 @@ const genericWhatsapp = whatsappUrl(
         {t('appointment.form.time')}
         <span class={optionalClass}>({t('appointment.form.optional')})</span>
       </label>
-      <select id="bf-time" name="time" class={fieldClass}>
-        <option value="">—</option>
-        <option value={t('appointment.form.timeMorning')}>{t('appointment.form.timeMorning')}</option>
-        <option value={t('appointment.form.timeAfternoon')}>
-          {t('appointment.form.timeAfternoon')}
-        </option>
-        <option value={t('appointment.form.timeEvening')}>{t('appointment.form.timeEvening')}</option>
-      </select>
+      <div class="relative">
+        <select id="bf-time" name="time" class={selectClass}>
+          <option value="">—</option>
+          <option value={t('appointment.form.timeMorning')}>
+            {t('appointment.form.timeMorning')}
+          </option>
+          <option value={t('appointment.form.timeAfternoon')}>
+            {t('appointment.form.timeAfternoon')}
+          </option>
+          <option value={t('appointment.form.timeEvening')}>
+            {t('appointment.form.timeEvening')}
+          </option>
+        </select>
+        <Icon name="chevronDown" size={18} class={chevronClass} />
+      </div>
     </div>
 
     <div class="sm:col-span-2">

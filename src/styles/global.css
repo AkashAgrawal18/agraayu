@@ -17,6 +17,12 @@
    swapped wholesale for dark mode, then exposed to Tailwind via `@theme inline`.
    ─────────────────────────────────────────────────────────────────────────── */
 :root {
+  /* Tells the browser which palette to render native controls with — the date
+     picker icon, the select option list, scrollbars and form autofill. Without
+     it, the calendar icon stays dark on a dark field and the option list keeps
+     the OS light-mode blue highlight. */
+  color-scheme: light;
+
   --bg: #faf6ee;
   --bg-alt: #f2ece0;
   --surface: #ffffff;
@@ -43,6 +49,8 @@
 }
 
 .dark {
+  color-scheme: dark;
+
   --bg: #0f1613;
   --bg-alt: #131c18;
   --surface: #17211c;
@@ -170,6 +178,105 @@
 }
 
 @layer components {
+  /* ── Native form controls ───────────────────────────────────────────────
+     `color-scheme` above already makes the browser draw these with the right
+     palette. What follows fixes alignment and hit area, which it does not. */
+
+  /* The calendar button inside <input type="date">. `color-scheme` inverts it
+     for us, so it only needs a proper target size and hover feedback. */
+  input[type='date']::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.65;
+    padding: 0.2rem;
+    margin-right: -0.15rem;
+    border-radius: 0.375rem;
+    transition: opacity 0.15s ease;
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator:hover,
+  input[type='date']::-webkit-calendar-picker-indicator:focus-visible {
+    opacity: 1;
+  }
+
+  /* Firefox draws a dotted ring inside selects on focus. */
+  select:-moz-focusring {
+    color: transparent;
+    text-shadow: 0 0 0 var(--text);
+  }
+
+  /* ── Customisable select (progressive enhancement) ──────────────────────
+     `appearance: base-select` is the only way to round the option list and
+     restyle its highlight — a native picker is drawn by the OS and cannot be
+     styled. Chrome/Edge 135+ and Safari 27 support it; everywhere else this
+     block is skipped and the picker stays native, which `color-scheme` has
+     already made legible. */
+  @supports (appearance: base-select) {
+    select.select-field,
+    select.select-field::picker(select) {
+      appearance: base-select;
+    }
+
+    select.select-field::picker(select) {
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      background-color: var(--surface);
+      padding: 0.35rem;
+      margin-top: 0.4rem;
+      box-shadow: 0 12px 32px -12px rgb(var(--shadow-color) / 0.35);
+      overflow: hidden;
+    }
+
+    /* The picker animates in rather than snapping. */
+    select.select-field::picker(select) {
+      opacity: 0;
+      transition:
+        opacity 0.14s ease,
+        overlay 0.14s allow-discrete,
+        display 0.14s allow-discrete;
+    }
+
+    select.select-field:open::picker(select) {
+      opacity: 1;
+    }
+
+    @starting-style {
+      select.select-field:open::picker(select) {
+        opacity: 0;
+      }
+    }
+
+    select.select-field option {
+      border-radius: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      color: var(--text-muted);
+      background-color: transparent;
+      transition: background-color 0.12s ease;
+    }
+
+    select.select-field option:hover,
+    select.select-field option:focus {
+      background-color: var(--brand-soft);
+      color: var(--text);
+    }
+
+    select.select-field option:checked {
+      background-color: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 500;
+    }
+
+    /* We render our own chevron next to the field, so suppress the built-in
+       one this mode adds — otherwise there are two arrows. */
+    select.select-field::picker-icon {
+      display: none;
+    }
+
+    /* The checkmark column would shift every label sideways. */
+    select.select-field option::checkmark {
+      display: none;
+    }
+  }
+
   /* Article body styling for Markdown blog posts. Hand-rolled rather than
      pulling in @tailwindcss/typography, so the tokens above stay authoritative. */
   .prose {
