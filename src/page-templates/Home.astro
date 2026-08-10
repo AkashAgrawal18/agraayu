@@ -1,0 +1,323 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Placeholder from '../components/Placeholder.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import DoctorCard from '../components/DoctorCard.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+import { featuredServices } from '../data/services';
+import { doctors } from '../data/doctors';
+import { featuredTestimonials } from '../data/testimonials';
+import { doshas } from '../data/doshas';
+import { stats, philosophy } from '../data/about';
+import { getCollection } from 'astro:content';
+
+import { localize, pick, useTranslations, formatDate, type Lang } from '../i18n/utils';
+import { postsForLang, postSlug, readingTime } from '../lib/blog';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const allPosts = await getCollection('blog');
+const latestPosts = postsForLang(allPosts, lang).slice(0, 3);
+
+const tintClasses = {
+  brand: 'bg-brand-soft text-brand',
+  terracotta: 'bg-terracotta-soft text-terracotta',
+  accent: 'bg-accent-soft text-accent',
+};
+---
+
+<Base lang={lang} title={t('home.title')} description={t('home.description')}>
+  <!-- ── Hero ─────────────────────────────────────────────────────────── -->
+  <section class="relative overflow-hidden bg-bg-alt">
+    <div
+      class="mx-auto grid w-full max-w-6xl gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center"
+    >
+      <div>
+        <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-border-soft bg-surface px-3.5 py-1.5 text-xs font-medium tracking-wide text-brand">
+          <Icon name="leaf" size={14} />
+          {t('home.hero.eyebrow')}
+        </p>
+
+        <h1 class="text-4xl leading-[1.1] text-text sm:text-5xl lg:text-[3.4rem]">
+          {t('home.hero.title')}
+        </h1>
+
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-text-muted sm:text-lg">
+          {t('home.hero.subtitle')}
+        </p>
+
+        <div class="mt-9 flex flex-wrap gap-3">
+          <Button href={localize('/appointment', lang)} variant="primary" size="lg" icon="arrowRight">
+            {t('action.book')}
+          </Button>
+          <Button href={localize('/services', lang)} variant="secondary" size="lg">
+            {t('action.viewAllServices')}
+          </Button>
+        </div>
+
+        <p class="mt-6 flex items-center gap-2 text-sm text-text-subtle">
+          <Icon name="check" size={16} class="text-brand" />
+          {t('home.hero.trustNote')}
+        </p>
+      </div>
+
+      <div class="relative">
+        <Placeholder
+          icon="droni"
+          ratio="4 / 5"
+          label={lang === 'hi' ? 'क्लिनिक का चित्र' : 'Clinic photograph'}
+          class="w-full"
+        />
+        <div
+          class="absolute -bottom-6 -left-4 hidden rounded-2xl border border-border-soft bg-surface p-5 shadow-lg shadow-black/5 sm:block"
+        >
+          <p class="font-display text-3xl font-semibold text-brand">{stats[1]!.value}</p>
+          <p class="mt-1 text-xs text-text-muted">{t(stats[1]!.labelKey)}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats ────────────────────────────────────────────────────────── -->
+  <section class="border-y border-border-soft bg-surface">
+    <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <dl class="grid grid-cols-2 divide-border-soft lg:grid-cols-4 lg:divide-x">
+        {
+          stats.map((stat) => (
+            <div class="border-b border-border-soft px-2 py-8 text-center lg:border-b-0 lg:px-6">
+              <dt class="order-2 mt-2 text-sm text-text-muted">{t(stat.labelKey)}</dt>
+              <dd class="order-1 font-display text-3xl font-semibold text-brand sm:text-4xl">
+                {stat.value}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- ── Why Ayurveda ─────────────────────────────────────────────────── -->
+  <Section eyebrow={t('home.intro.eyebrow')} title={t('home.intro.title')}>
+    <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      <div>
+        <p class="text-base leading-relaxed text-text-muted sm:text-lg">{t('home.intro.body')}</p>
+        <Placeholder
+          icon="leaf"
+          ratio="16 / 10"
+          label={lang === 'hi' ? 'औषधीय उद्यान' : 'Herb garden'}
+          class="mt-8"
+        />
+      </div>
+
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+        {
+          [
+            { icon: 'stethoscope' as const, title: t('home.intro.point1.title'), body: t('home.intro.point1.body') },
+            { icon: 'mortar' as const, title: t('home.intro.point2.title'), body: t('home.intro.point2.body') },
+            { icon: 'hands' as const, title: t('home.intro.point3.title'), body: t('home.intro.point3.body') },
+          ].map((point) => (
+            <li class="flex gap-4 rounded-2xl border border-border-soft bg-surface p-5">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                <Icon name={point.icon} size={22} />
+              </span>
+              <div>
+                <h3 class="text-lg text-text">{point.title}</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-text-muted">{point.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Section>
+
+  <!-- ── Therapies ────────────────────────────────────────────────────── -->
+  <Section
+    tone="alt"
+    eyebrow={t('home.services.eyebrow')}
+    title={t('home.services.title')}
+    subtitle={t('home.services.subtitle')}
+  >
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {featuredServices.map((service) => <ServiceCard service={service} lang={lang} />)}
+    </div>
+
+    <div class="mt-10">
+      <Button href={localize('/services', lang)} variant="secondary" icon="arrowRight">
+        {t('action.viewAllServices')}
+      </Button>
+    </div>
+  </Section>
+
+  <!-- ── Doshas ───────────────────────────────────────────────────────── -->
+  <Section
+    eyebrow={t('home.doshas.eyebrow')}
+    title={t('home.doshas.title')}
+    subtitle={t('home.doshas.subtitle')}
+  >
+    <div class="grid gap-6 md:grid-cols-3">
+      {
+        doshas.map((dosha) => (
+          <article class="flex flex-col rounded-2xl border border-border-soft bg-surface p-6">
+            <span
+              class={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl ${tintClasses[dosha.tint]}`}
+              aria-hidden="true"
+            >
+              <Icon name={dosha.icon} size={24} />
+            </span>
+
+            <h3 class="font-display text-2xl text-text">{pick(dosha.name, lang)}</h3>
+            <p class="mt-1 text-xs tracking-wide text-text-subtle uppercase">
+              {pick(dosha.elements, lang)}
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-text-muted">{pick(dosha.summary, lang)}</p>
+
+            <div class="mt-6 space-y-4 border-t border-border-soft pt-5">
+              <div>
+                <h4 class="text-xs font-semibold tracking-wide text-brand uppercase">
+                  {t('home.doshas.balance')}
+                </h4>
+                <ul class="mt-2 space-y-1.5">
+                  {pick(dosha.balanced, lang).map((item) => (
+                    <li class="flex gap-2 text-sm text-text-muted">
+                      <Icon name="check" size={15} class="mt-0.5 shrink-0 text-brand" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h4 class="text-xs font-semibold tracking-wide text-terracotta uppercase">
+                  {t('home.doshas.aggravated')}
+                </h4>
+                <ul class="mt-2 space-y-1.5">
+                  {pick(dosha.aggravated, lang).map((item) => (
+                    <li class="flex gap-2 text-sm text-text-muted">
+                      <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-terracotta" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- ── Doctors ──────────────────────────────────────────────────────── -->
+  <Section
+    tone="alt"
+    eyebrow={t('home.doctors.eyebrow')}
+    title={t('home.doctors.title')}
+    subtitle={t('home.doctors.subtitle')}
+  >
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {doctors.map((doctor) => <DoctorCard doctor={doctor} lang={lang} />)}
+    </div>
+
+    <div class="mt-10">
+      <Button href={localize('/doctors', lang)} variant="secondary" icon="arrowRight">
+        {t('nav.doctors')}
+      </Button>
+    </div>
+  </Section>
+
+  <!-- ── Philosophy strip ─────────────────────────────────────────────── -->
+  <Section compact>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        philosophy.map((item) => (
+          <div class="rounded-2xl border border-border-soft bg-surface p-6">
+            <span class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent" aria-hidden="true">
+              <Icon name={item.icon} size={22} />
+            </span>
+            <h3 class="text-base text-text">{pick(item.title, lang)}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-text-muted">{pick(item.body, lang)}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- ── Testimonials ─────────────────────────────────────────────────── -->
+  <Section
+    tone="alt"
+    eyebrow={t('home.testimonials.eyebrow')}
+    title={t('home.testimonials.title')}
+    subtitle={t('home.testimonials.subtitle')}
+  >
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {featuredTestimonials.map((item) => <TestimonialCard testimonial={item} lang={lang} />)}
+    </div>
+
+    <div class="mt-10">
+      <Button href={localize('/testimonials', lang)} variant="secondary" icon="arrowRight">
+        {t('nav.testimonials')}
+      </Button>
+    </div>
+  </Section>
+
+  <!-- ── Journal ──────────────────────────────────────────────────────── -->
+  {
+    latestPosts.length > 0 && (
+      <Section
+        eyebrow={t('home.journal.eyebrow')}
+        title={t('home.journal.title')}
+        subtitle={t('home.journal.subtitle')}
+      >
+        <div class="grid gap-6 md:grid-cols-3">
+          {latestPosts.map((post) => (
+            <article class="group relative flex flex-col rounded-2xl border border-border-soft bg-surface p-6">
+              <div class="mb-4 flex items-center gap-2 text-xs text-text-subtle">
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {formatDate(post.data.pubDate, lang)}
+                </time>
+                <span aria-hidden="true">·</span>
+                <span>
+                  {readingTime(post.body ?? '')} {t('blog.readingTime')}
+                </span>
+              </div>
+
+              <h3 class="text-lg leading-snug text-text">
+                <a
+                  href={localize(`/blog/${postSlug(post.id)}`, lang)}
+                  class="after:absolute after:inset-0 after:content-['']"
+                >
+                  {post.data.title}
+                </a>
+              </h3>
+
+              <p class="mt-3 grow text-sm leading-relaxed text-text-muted">{post.data.description}</p>
+
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-transform duration-200 group-hover:translate-x-0.5">
+                {t('action.readMore')}
+                <Icon name="arrowRight" size={16} />
+              </span>
+            </article>
+          ))}
+        </div>
+
+        <div class="mt-10">
+          <Button href={localize('/blog', lang)} variant="secondary" icon="arrowRight">
+            {t('action.viewAllPosts')}
+          </Button>
+        </div>
+      </Section>
+    )
+  }
+
+  <CtaBand lang={lang} />
+</Base>

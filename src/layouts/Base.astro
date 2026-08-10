@@ -1,0 +1,144 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+import { clinicSchema } from '../lib/schema';
+import {
+  alternatePath,
+  htmlLang,
+  localize,
+  stripLang,
+  useTranslations,
+  type Lang,
+} from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Extra JSON-LD blocks for this page, on top of the sitewide clinic schema. */
+  schemas?: unknown[];
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  /** Overrides the default OG image path (relative to /public). */
+  image?: string;
+  /**
+   * Language-neutral path for the language toggle and hreflang tags. Only the
+   * 404 page needs this, because it has no counterpart URL in the other
+   * language — it points both toggles at the homepage instead.
+   */
+  langPath?: string;
+}
+
+const {
+  lang,
+  title,
+  description,
+  schemas = [],
+  ogType = 'website',
+  noindex = false,
+  image = site.ogImage,
+  langPath,
+} = Astro.props;
+
+const t = useTranslations(lang);
+
+// Astro.site comes from `site` in astro.config.mjs.
+const siteUrl = (Astro.site ?? new URL('http://localhost:4321')).origin;
+const pathname = Astro.url.pathname;
+const canonical = new URL(pathname, siteUrl).href;
+const imageUrl = new URL(image, siteUrl).href;
+
+const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
+const neutralPath = stripLang(pathname);
+
+const enAlternate = langPath ? localize(langPath, 'en') : alternatePath(pathname, 'en');
+const hiAlternate = langPath ? localize(langPath, 'hi') : alternatePath(pathname, 'hi');
+
+const alternates = [
+  { hreflang: 'en-IN', href: new URL(enAlternate, siteUrl).href },
+  { hreflang: 'hi-IN', href: new URL(hiAlternate, siteUrl).href },
+  { hreflang: 'x-default', href: new URL(enAlternate, siteUrl).href },
+];
+
+const jsonLd = [clinicSchema(lang, siteUrl), ...schemas];
+---
+
+<!doctype html>
+<html lang={htmlLang(lang)} class="scroll-pt-24">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#2f6349" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1613" media="(prefers-color-scheme: dark)" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:locale" content={lang === 'hi' ? 'hi_IN' : 'en_IN'} />
+    <meta property="og:locale:alternate" content={lang === 'hi' ? 'en_IN' : 'hi_IN'} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    <!--
+      Applies the saved theme before first paint so there is no flash of the
+      wrong colours. Kept inline and tiny on purpose — `is:inline` stops Astro
+      bundling it into a deferred script.
+    -->
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const dark =
+            stored === 'dark' ||
+            (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', dark);
+        } catch {
+          /* localStorage unavailable — fall back to the light theme. */
+        }
+      })();
+    </script>
+
+    {
+      jsonLd.map((schema) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+
+  <body class="min-h-screen bg-bg text-text antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-brand focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-brand-contrast"
+    >
+      {t('action.skip')}
+    </a>
+
+    <Header lang={lang} langPath={langPath} />
+
+    <main id="main" data-path={neutralPath}>
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+  </body>
+</html>

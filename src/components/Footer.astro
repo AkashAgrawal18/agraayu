@@ -1,0 +1,127 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { primaryNav, secondaryNav } from '../lib/nav';
+import { localize, useTranslations, type Lang } from '../i18n/utils';
+import { site, formattedAddress, telHref } from '../config/site';
+import { groupedHours } from '../lib/hours';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const year = new Date().getFullYear();
+const hours = groupedHours(lang);
+
+const socials = [
+  { href: site.social.facebook, icon: 'facebook' as const, name: 'Facebook' },
+  { href: site.social.instagram, icon: 'instagram' as const, name: 'Instagram' },
+  { href: site.social.youtube, icon: 'youtube' as const, name: 'YouTube' },
+];
+---
+
+<footer class="border-t border-border-soft bg-bg-alt">
+  <div class="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand -->
+      <div class="lg:col-span-1">
+        <Logo lang={lang} />
+        <p class="mt-5 max-w-xs text-sm leading-relaxed text-text-muted">{t('footer.about')}</p>
+        <ul class="mt-5 flex gap-2">
+          {
+            socials.map((social) => (
+              <li>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-soft text-text-muted transition-colors hover:border-brand hover:text-brand"
+                  aria-label={social.name}
+                >
+                  <Icon name={social.icon} size={16} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Navigation -->
+      <nav aria-labelledby="footer-nav-heading">
+        <h2 id="footer-nav-heading" class="text-sm font-semibold tracking-wide text-text uppercase">
+          {t('nav.sections')}
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {
+            [...primaryNav, ...secondaryNav].map((item) => (
+              <li>
+                <a
+                  href={localize(item.path, lang)}
+                  class="text-text-muted transition-colors hover:text-brand"
+                >
+                  {t(item.labelKey)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <!-- Hours -->
+      <div>
+        <h2 class="text-sm font-semibold tracking-wide text-text uppercase">{t('footer.hours')}</h2>
+        <dl class="mt-4 space-y-2.5 text-sm">
+          {
+            hours.map((row) => (
+              <div class="flex justify-between gap-3">
+                <dt class="text-text-muted">{row.days}</dt>
+                <dd class="text-text tabular-nums">{row.time}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h2 class="text-sm font-semibold tracking-wide text-text uppercase">{t('footer.contact')}</h2>
+        <address class="mt-4 space-y-3 text-sm not-italic">
+          <p class="flex items-start gap-2.5 text-text-muted">
+            <Icon name="mapPin" size={16} class="mt-0.5 shrink-0 text-brand" />
+            <span>{formattedAddress}</span>
+          </p>
+          <p class="flex items-center gap-2.5">
+            <Icon name="phone" size={16} class="shrink-0 text-brand" />
+            <a href={telHref} class="text-text-muted transition-colors hover:text-brand">
+              {site.phone}
+            </a>
+          </p>
+          <p class="flex items-center gap-2.5">
+            <Icon name="mail" size={16} class="shrink-0 text-brand" />
+            <a href={`mailto:${site.email}`} class="text-text-muted transition-colors hover:text-brand">
+              {site.email}
+            </a>
+          </p>
+        </address>
+      </div>
+    </div>
+
+    <!-- Medical disclaimer -->
+    <p
+      class="mt-12 flex items-start gap-2.5 rounded-2xl border border-border-soft bg-surface p-4 text-xs leading-relaxed text-text-muted"
+    >
+      <Icon name="alert" size={16} class="mt-0.5 shrink-0 text-accent" />
+      <span>{t('footer.disclaimer')}</span>
+    </p>
+
+    <div
+      class="mt-8 flex flex-col gap-2 border-t border-border-soft pt-6 text-xs text-text-subtle sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© {year} {lang === 'hi' ? 'अग्रायु आयुर्वेद' : site.name}. {t('footer.rights')}</p>
+      <p>{t('footer.builtNote')} {site.establishedYear} · {site.registration}</p>
+    </div>
+  </div>
+</footer>

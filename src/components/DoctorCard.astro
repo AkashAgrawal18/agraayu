@@ -1,0 +1,95 @@
+---
+import Icon from './Icon.astro';
+import type { Doctor } from '../data/doctors';
+import { pick, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  doctor: Doctor;
+  lang: Lang;
+  /** `full` adds the biography and registration details. */
+  detail?: 'compact' | 'full';
+}
+
+const { doctor, lang, detail = 'compact' } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<article class="flex h-full flex-col rounded-2xl border border-border-soft bg-surface p-6">
+  <div class="flex items-start gap-4">
+    <div
+      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-soft font-display text-xl font-semibold text-brand"
+      aria-hidden="true"
+    >
+      {doctor.initials}
+    </div>
+    <div class="min-w-0">
+      <h3 class="text-lg text-text">{pick(doctor.name, lang)}</h3>
+      <p class="text-sm text-brand">{pick(doctor.role, lang)}</p>
+      <p class="mt-1 text-xs text-text-subtle">{pick(doctor.qualifications, lang)}</p>
+    </div>
+  </div>
+
+  {
+    detail === 'full' && (
+      <div class="mt-5 space-y-3 text-sm leading-relaxed text-text-muted">
+        {pick(doctor.bio, lang).map((para) => (
+          <p>{para}</p>
+        ))}
+      </div>
+    )
+  }
+
+  <blockquote
+    class="mt-5 border-l-2 border-brand pl-4 font-display text-[0.95rem] leading-relaxed text-text italic"
+  >
+    “{pick(doctor.quote, lang)}”
+  </blockquote>
+
+  <dl class="mt-6 grow space-y-3 text-sm">
+    <div>
+      <dt class="text-xs font-semibold tracking-wide text-text-subtle uppercase">
+        {t('doctors.label.specialities')}
+      </dt>
+      <dd class="mt-1.5 flex flex-wrap gap-1.5">
+        {
+          pick(doctor.specialities, lang).map((s) => (
+            <span class="rounded-full bg-bg-alt px-2.5 py-1 text-xs text-text-muted">{s}</span>
+          ))
+        }
+      </dd>
+    </div>
+
+    <div class="flex flex-wrap gap-x-6 gap-y-2 pt-1">
+      <div>
+        <dt class="text-xs font-semibold tracking-wide text-text-subtle uppercase">
+          {t('doctors.label.experience')}
+        </dt>
+        <dd class="mt-1 text-text">{doctor.experienceYears} {t('doctors.years')}</dd>
+      </div>
+      <div>
+        <dt class="text-xs font-semibold tracking-wide text-text-subtle uppercase">
+          {t('doctors.label.languages')}
+        </dt>
+        <dd class="mt-1 text-text">{pick(doctor.languages, lang).join(', ')}</dd>
+      </div>
+    </div>
+
+    {
+      detail === 'full' && (
+        <div class="pt-1">
+          <dt class="text-xs font-semibold tracking-wide text-text-subtle uppercase">
+            {t('doctors.label.registration')}
+          </dt>
+          <dd class="mt-1 font-mono text-xs text-text-muted">{doctor.registration}</dd>
+        </div>
+      )
+    }
+  </dl>
+
+  <div
+    class="mt-6 flex items-center gap-2 border-t border-border-soft pt-4 text-sm text-text-muted"
+  >
+    <Icon name="clock" size={16} class="shrink-0 text-brand" />
+    <span>{pick(doctor.availability, lang)}</span>
+  </div>
+</article>

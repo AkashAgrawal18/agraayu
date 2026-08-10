@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+
+import { legalSections, lastUpdated } from '../data/legal';
+import { site } from '../config/site';
+import { pick, useTranslations, formatDate, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const updated = new Date(lastUpdated);
+---
+
+<Base lang={lang} title={t('privacy.title')} description={t('privacy.description')} noindex>
+  <PageHero eyebrow={t('privacy.hero.eyebrow')} title={t('privacy.hero.title')} icon="clipboard">
+    <p class="mt-5 text-sm text-text-subtle">
+      {t('privacy.lastUpdated')}:{' '}
+      <time datetime={lastUpdated}>{formatDate(updated, lang)}</time>
+    </p>
+  </PageHero>
+
+  <Section>
+    <div class="grid gap-10 lg:grid-cols-[0.3fr_0.7fr] lg:items-start">
+      <!-- Contents -->
+      <nav class="lg:sticky lg:top-28" aria-labelledby="legal-contents">
+        <h2
+          id="legal-contents"
+          class="text-xs font-semibold tracking-[0.16em] text-text-subtle uppercase"
+        >
+          {t('nav.sections')}
+        </h2>
+        <ol class="mt-4 space-y-2.5 text-sm">
+          {
+            legalSections.map((section, index) => (
+              <li>
+                <a
+                  href={`#legal-${index}`}
+                  class="text-text-muted transition-colors hover:text-brand"
+                >
+                  {pick(section.heading, lang)}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <!-- Body -->
+      <div class="max-w-2xl space-y-10">
+        {
+          legalSections.map((section, index) => (
+            <section id={`legal-${index}`} class="scroll-mt-28">
+              <h2 class="text-2xl text-text">{pick(section.heading, lang)}</h2>
+              <div class="mt-4 space-y-4 text-base leading-relaxed text-text-muted">
+                {pick(section.paragraphs, lang).map((para) => (
+                  <p>{para}</p>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+
+        <p class="border-t border-border-soft pt-6 text-sm text-text-subtle">
+          {site.name} · {site.registration}
+        </p>
+      </div>
+    </div>
+  </Section>
+</Base>

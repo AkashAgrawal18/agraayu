@@ -1,0 +1,50 @@
+---
+import { alternatePath, localize, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  class?: string;
+  /**
+   * Language-neutral path to switch to. Defaults to the current page, which is
+   * right for every page that exists in both languages. The 404 page passes
+   * '/' because there is no counterpart URL to send visitors to.
+   */
+  path?: string;
+}
+
+const { lang, class: className = '', path } = Astro.props;
+const t = useTranslations(lang);
+
+const enHref = path ? localize(path, 'en') : alternatePath(Astro.url.pathname, 'en');
+const hiHref = path ? localize(path, 'hi') : alternatePath(Astro.url.pathname, 'hi');
+
+const activeClass = 'bg-brand text-brand-contrast';
+const idleClass = 'text-text-muted hover:text-brand';
+---
+
+<div
+  class={`inline-flex items-center rounded-full border border-border-soft p-0.5 text-sm ${className}`}
+  role="group"
+  aria-label={t('lang.switch')}
+>
+  <a
+    href={enHref}
+    hreflang="en"
+    lang="en"
+    class={`rounded-full px-3 py-1.5 font-medium transition-colors ${lang === 'en' ? activeClass : idleClass}`}
+    aria-current={lang === 'en' ? 'true' : undefined}
+    title={t('lang.toEnglish')}
+  >
+    EN
+  </a>
+  <a
+    href={hiHref}
+    hreflang="hi"
+    lang="hi"
+    class={`rounded-full px-3 py-1.5 font-medium transition-colors ${lang === 'hi' ? activeClass : idleClass}`}
+    aria-current={lang === 'hi' ? 'true' : undefined}
+    title={t('lang.toHindi')}
+  >
+    हिं
+  </a>
+</div>

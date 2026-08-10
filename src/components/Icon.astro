@@ -1,0 +1,38 @@
+---
+import { iconPaths, filledIcons, type IconName } from '../lib/icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+  strokeWidth?: number;
+  /** Decorative by default. Pass a label to expose the icon to screen readers. */
+  label?: string;
+  id?: string;
+}
+
+const { name, size = 24, class: className = '', strokeWidth = 1.6, label, id } = Astro.props;
+
+const paths = iconPaths[name];
+const isFilled = filledIcons.has(name);
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  fill={isFilled ? 'currentColor' : 'none'}
+  stroke={isFilled ? 'none' : 'currentColor'}
+  stroke-width={isFilled ? undefined : strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  id={id}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+>
+  {paths.map((d) => <path d={d}></path>)}
+</svg>

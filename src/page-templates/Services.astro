@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+import { services, serviceCategories } from '../data/services';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const grouped = serviceCategories
+  .map((category) => ({
+    ...category,
+    items: services.filter((service) => service.category === category.id),
+  }))
+  .filter((group) => group.items.length > 0);
+---
+
+<Base lang={lang} title={t('services.title')} description={t('services.description')}>
+  <PageHero
+    eyebrow={t('services.hero.eyebrow')}
+    title={t('services.hero.title')}
+    subtitle={t('services.hero.subtitle')}
+    icon="hands"
+  >
+    <nav class="mt-8 flex flex-wrap gap-2" aria-label={t('services.hero.eyebrow')}>
+      {
+        grouped.map((group) => (
+          <a
+            href={`#${group.id}`}
+            class="rounded-full border border-border-soft bg-surface px-4 py-2 text-sm font-medium text-text-muted transition-colors hover:border-brand hover:text-brand"
+          >
+            {t(group.labelKey)}
+          </a>
+        ))
+      }
+    </nav>
+  </PageHero>
+
+  {
+    grouped.map((group, index) => (
+      <Section id={group.id} tone={index % 2 === 1 ? 'alt' : 'default'} title={t(group.labelKey)}>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {group.items.map((service) => (
+            <ServiceCard service={service} lang={lang} />
+          ))}
+        </div>
+      </Section>
+    ))
+  }
+
+  <CtaBand lang={lang} />
+</Base>

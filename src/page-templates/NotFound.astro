@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+
+import { primaryNav, secondaryNav } from '../lib/nav';
+import { localize, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const suggestions = [...primaryNav, ...secondaryNav].slice(0, 8);
+---
+
+<Base lang={lang} title={t('404.title')} description={t('404.body')} noindex langPath="/">
+  <section class="mx-auto w-full max-w-3xl px-5 py-20 text-center sm:px-8 sm:py-28">
+    <span
+      class="mx-auto mb-8 flex h-16 w-16 items-center justify-center rounded-full bg-brand-soft text-brand"
+      aria-hidden="true"
+    >
+      <Icon name="lotus" size={32} />
+    </span>
+
+    <p class="font-display text-6xl font-semibold text-brand">404</p>
+    <h1 class="mt-4 text-3xl leading-tight text-text sm:text-4xl">{t('404.heading')}</h1>
+    <p class="mx-auto mt-4 max-w-lg text-base leading-relaxed text-text-muted">{t('404.body')}</p>
+
+    <div class="mt-9 flex flex-wrap justify-center gap-3">
+      <Button href={localize('/', lang)} variant="primary" size="lg" icon="arrowRight">
+        {t('404.home')}
+      </Button>
+      <Button href={localize('/appointment', lang)} variant="secondary" size="lg">
+        {t('action.book')}
+      </Button>
+    </div>
+
+    <ul class="mt-12 flex flex-wrap justify-center gap-2">
+      {
+        suggestions.map((item) => (
+          <li>
+            <a
+              href={localize(item.path, lang)}
+              class="inline-block rounded-full border border-border-soft bg-surface px-4 py-2 text-sm text-text-muted transition-colors hover:border-brand hover:text-brand"
+            >
+              {t(item.labelKey)}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

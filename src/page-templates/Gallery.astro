@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Placeholder from '../components/Placeholder.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+import { galleryItems } from '../data/gallery';
+import { pick, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const spanClass = {
+  normal: '',
+  wide: 'sm:col-span-2',
+  tall: 'sm:row-span-2',
+};
+
+const ratioFor = { normal: '4 / 3', wide: '16 / 9', tall: '3 / 4' };
+---
+
+<Base lang={lang} title={t('gallery.title')} description={t('gallery.description')}>
+  <PageHero
+    eyebrow={t('gallery.hero.eyebrow')}
+    title={t('gallery.hero.title')}
+    subtitle={t('gallery.hero.subtitle')}
+    icon="sun"
+  />
+
+  <Section>
+    <ul class="grid auto-rows-min gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        galleryItems.map((item) => (
+          <li class={`flex flex-col ${spanClass[item.span]}`}>
+            <figure class="flex h-full flex-col overflow-hidden rounded-2xl border border-border-soft bg-surface">
+              <Placeholder
+                icon={item.icon}
+                ratio={ratioFor[item.span]}
+                label={pick(item.title, lang)}
+                class="rounded-none border-0"
+              />
+              <figcaption class="p-5">
+                <h2 class="text-base text-text">{pick(item.title, lang)}</h2>
+                <p class="mt-1.5 text-sm leading-relaxed text-text-muted">
+                  {pick(item.caption, lang)}
+                </p>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <CtaBand lang={lang} />
+</Base>

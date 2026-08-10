@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import type { Faq } from '../data/faqs';
+import { pick, type Lang } from '../i18n/utils';
+
+interface Props {
+  items: Faq[];
+  lang: Lang;
+}
+
+const { items, lang } = Astro.props;
+---
+
+{/* <details> gives keyboard and screen-reader behaviour for free — no JS needed. */}
+<div class="divide-y divide-border-soft overflow-hidden rounded-2xl border border-border-soft bg-surface">
+  {
+    items.map((faq) => (
+      <details class="group" name={`faq-${faq.category}`}>
+        <summary
+          class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left font-medium text-text transition-colors hover:text-brand sm:px-6 sm:py-5 [&::-webkit-details-marker]:hidden"
+        >
+          <span>{pick(faq.question, lang)}</span>
+          <Icon
+            name="chevronDown"
+            size={20}
+            class="shrink-0 text-brand transition-transform duration-200 group-open:rotate-180"
+          />
+        </summary>
+        <div class="px-5 pb-5 text-[0.95rem] leading-relaxed text-text-muted sm:px-6 sm:pb-6">
+          {pick(faq.answer, lang)}
+        </div>
+      </details>
+    ))
+  }
+</div>

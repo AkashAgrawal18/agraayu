@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import type { Testimonial } from '../data/testimonials';
+import { pick, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  testimonial: Testimonial;
+  lang: Lang;
+  /** `full` shows the complete story instead of the pull-quote. */
+  detail?: 'compact' | 'full';
+}
+
+const { testimonial, lang, detail = 'compact' } = Astro.props;
+const t = useTranslations(lang);
+const quote = detail === 'full' ? pick(testimonial.full, lang) : pick(testimonial.short, lang);
+---
+
+<figure class="flex h-full flex-col rounded-2xl border border-border-soft bg-surface p-6">
+  <div class="mb-4 flex items-center gap-1 text-accent" role="img" aria-label={`${testimonial.rating} / 5`}>
+    {Array.from({ length: testimonial.rating }).map(() => <Icon name="star" size={16} />)}
+  </div>
+
+  <blockquote class="grow text-[0.95rem] leading-relaxed text-text-muted">
+    {
+      detail === 'full' ? (
+        <p>{quote}</p>
+      ) : (
+        <p class="font-display text-lg leading-snug text-text">“{quote}”</p>
+      )
+    }
+  </blockquote>
+
+  <figcaption class="mt-6 flex items-center gap-3 border-t border-border-soft pt-4">
+    <div
+      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand"
+      aria-hidden="true"
+    >
+      {testimonial.initials}
+    </div>
+    <div class="min-w-0">
+      <p class="text-sm font-medium text-text">{pick(testimonial.name, lang)}</p>
+      <p class="text-xs text-text-subtle">
+        {pick(testimonial.location, lang)} · {t('testimonials.treatedFor')}: {
+          pick(testimonial.treatedFor, lang)
+        }
+      </p>
+    </div>
+  </figcaption>
+</figure>

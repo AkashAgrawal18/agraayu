@@ -1,0 +1,163 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import LangToggle from './LangToggle.astro';
+import { primaryNav } from '../lib/nav';
+import { localize, stripLang, useTranslations, type Lang } from '../i18n/utils';
+import { site, telHref } from '../config/site';
+
+interface Props {
+  lang: Lang;
+  /** Passed through to the language toggle — see LangToggle's `path` prop. */
+  langPath?: string;
+}
+
+const { lang, langPath } = Astro.props;
+const t = useTranslations(lang);
+
+const currentPath = stripLang(Astro.url.pathname).replace(/\/+$/, '') || '/';
+
+/** A nav item is current if the path matches or is a section ancestor. */
+const isCurrent = (path: string) => currentPath === path || currentPath.startsWith(`${path}/`);
+---
+
+<header class="sticky top-0 z-50 border-b border-border-soft bg-bg/90 backdrop-blur-md">
+  <!-- Thin utility bar: phone number always one tap away -->
+  <div class="hidden border-b border-border-soft bg-bg-alt lg:block">
+    <div
+      class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-8 py-2 text-xs text-text-muted"
+    >
+      <p>{site.registration}</p>
+      <a href={telHref} class="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-brand">
+        <Icon name="phone" size={14} />
+        {site.phone}
+      </a>
+    </div>
+  </div>
+
+  <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+    <Logo lang={lang} />
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label={t('nav.sections')}>
+      {
+        primaryNav.map((item) => (
+          <a
+            href={localize(item.path, lang)}
+            class:list={[
+              'rounded-full px-3.5 py-2 text-sm font-medium transition-colors',
+              isCurrent(item.path) ? 'bg-brand-soft text-brand' : 'text-text-muted hover:text-brand',
+            ]}
+            aria-current={isCurrent(item.path) ? 'page' : undefined}
+          >
+            {t(item.labelKey)}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <LangToggle lang={lang} path={langPath} class="hidden sm:inline-flex" />
+      <ThemeToggle lang={lang} />
+
+      <a
+        href={localize('/appointment', lang)}
+        class="hidden rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-brand-contrast transition-colors hover:bg-brand-hover md:inline-flex"
+      >
+        {t('action.bookShort')}
+      </a>
+
+      <button
+        type="button"
+        id="menu-button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-soft text-text-muted transition-colors hover:border-brand hover:text-brand lg:hidden"
+        aria-label={t('nav.openMenu')}
+        data-label-close={t('nav.closeMenu')}
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <Icon name="menu" size={20} class="block" id="menu-icon-open" />
+        <Icon name="close" size={20} class="hidden" id="menu-icon-close" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile navigation -->
+  <div id="mobile-menu" class="hidden border-t border-border-soft bg-bg lg:hidden">
+    <nav class="mx-auto w-full max-w-6xl px-5 py-4 sm:px-8" aria-label={t('nav.sections')}>
+      <ul class="flex flex-col gap-1">
+        {
+          primaryNav.map((item) => (
+            <li>
+              <a
+                href={localize(item.path, lang)}
+                class:list={[
+                  'block rounded-xl px-4 py-3 text-base font-medium transition-colors',
+                  isCurrent(item.path)
+                    ? 'bg-brand-soft text-brand'
+                    : 'text-text-muted hover:bg-bg-alt hover:text-brand',
+                ]}
+                aria-current={isCurrent(item.path) ? 'page' : undefined}
+              >
+                {t(item.labelKey)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-4 flex flex-wrap items-center gap-3 border-t border-border-soft pt-4">
+        <LangToggle lang={lang} path={langPath} class="sm:hidden" />
+        <a
+          href={localize('/appointment', lang)}
+          class="inline-flex flex-1 items-center justify-center rounded-full bg-brand px-5 py-3 text-sm font-medium text-brand-contrast"
+        >
+          {t('action.book')}
+        </a>
+        <a
+          href={telHref}
+          class="inline-flex items-center justify-center gap-2 rounded-full border border-border-strong px-5 py-3 text-sm font-medium text-text"
+        >
+          <Icon name="phone" size={16} />
+          {site.phone}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const button = document.getElementById('menu-button');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  if (button && menu && iconOpen && iconClose) {
+    const labelOpen = button.getAttribute('aria-label') ?? '';
+    // The close label is derived from the open one by the page language, so we
+    // read it from a data attribute set below rather than hard-coding English.
+    const setOpen = (open: boolean) => {
+      menu.classList.toggle('hidden', !open);
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? (button.dataset.labelClose ?? labelOpen) : labelOpen);
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+    };
+
+    button.addEventListener('click', () => {
+      setOpen(menu.classList.contains('hidden'));
+    });
+
+    // Close on Escape, and whenever the viewport grows to the desktop breakpoint.
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !menu.classList.contains('hidden')) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>

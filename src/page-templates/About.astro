@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Icon from '../components/Icon.astro';
+import Placeholder from '../components/Placeholder.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+import { story, philosophy, facilityFeatures, timeline, values, credentials, stats } from '../data/about';
+import { pick, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Base lang={lang} title={t('about.title')} description={t('about.description')}>
+  <PageHero
+    eyebrow={t('about.hero.eyebrow')}
+    title={t('about.hero.title')}
+    subtitle={t('about.hero.subtitle')}
+    icon="lotus"
+  />
+
+  <!-- ── Story ────────────────────────────────────────────────────────── -->
+  <Section eyebrow={t('about.story.eyebrow')} title={t('about.story.title')}>
+    <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+      <div class="space-y-5 text-base leading-relaxed text-text-muted sm:text-lg">
+        {pick(story, lang).map((para) => <p>{para}</p>)}
+      </div>
+
+      <div class="space-y-6">
+        <Placeholder
+          icon="sun"
+          ratio="4 / 3"
+          label={lang === 'hi' ? 'क्लिनिक का भवन' : 'The clinic building'}
+        />
+        <dl class="grid grid-cols-2 gap-4">
+          {
+            stats.map((stat) => (
+              <div class="rounded-2xl border border-border-soft bg-surface p-5 text-center">
+                <dd class="font-display text-2xl font-semibold text-brand">{stat.value}</dd>
+                <dt class="mt-1 text-xs text-text-muted">{t(stat.labelKey)}</dt>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </Section>
+
+  <!-- ── Philosophy ───────────────────────────────────────────────────── -->
+  <Section tone="alt" eyebrow={t('about.philosophy.eyebrow')} title={t('about.philosophy.title')}>
+    <div class="grid gap-6 sm:grid-cols-2">
+      {
+        philosophy.map((item) => (
+          <article class="flex gap-4 rounded-2xl border border-border-soft bg-surface p-6">
+            <span
+              class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand"
+              aria-hidden="true"
+            >
+              <Icon name={item.icon} size={24} />
+            </span>
+            <div>
+              <h3 class="text-lg text-text">{pick(item.title, lang)}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-text-muted">{pick(item.body, lang)}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- ── Facility ─────────────────────────────────────────────────────── -->
+  <Section
+    eyebrow={t('about.facility.eyebrow')}
+    title={t('about.facility.title')}
+    subtitle={t('about.facility.subtitle')}
+  >
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        facilityFeatures.map((feature) => (
+          <article class="rounded-2xl border border-border-soft bg-surface p-6">
+            <span
+              class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent"
+              aria-hidden="true"
+            >
+              <Icon name={feature.icon} size={22} />
+            </span>
+            <h3 class="text-base text-text">{pick(feature.title, lang)}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-text-muted">{pick(feature.body, lang)}</p>
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- ── Timeline ─────────────────────────────────────────────────────── -->
+  <Section tone="alt" eyebrow={t('about.timeline.eyebrow')} title={t('about.timeline.title')}>
+    <ol class="relative space-y-8 border-l-2 border-border-soft pl-6 sm:pl-8">
+      {
+        timeline.map((entry) => (
+          <li class="relative">
+            <span
+              class="absolute -left-[calc(1.5rem+7px)] top-1.5 h-3 w-3 rounded-full border-2 border-bg-alt bg-brand sm:-left-[calc(2rem+7px)]"
+              aria-hidden="true"
+            />
+            <p class="font-display text-sm font-semibold tracking-wide text-brand">{entry.year}</p>
+            <h3 class="mt-1 text-lg text-text">{pick(entry.title, lang)}</h3>
+            <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-text-muted">
+              {pick(entry.body, lang)}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <!-- ── Values & credentials ─────────────────────────────────────────── -->
+  <Section eyebrow={t('about.values.eyebrow')} title={t('about.values.title')}>
+    <div class="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {
+          values.map((value) => (
+            <li class="flex gap-3 rounded-2xl border border-border-soft bg-surface p-5">
+              <Icon name="check" size={18} class="mt-0.5 shrink-0 text-brand" />
+              <div>
+                <h3 class="text-sm font-semibold text-text">{pick(value.title, lang)}</h3>
+                <p class="mt-1 text-sm leading-relaxed text-text-muted">{pick(value.body, lang)}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="rounded-2xl border border-border-soft bg-brand-soft p-6">
+        <h3 class="flex items-center gap-2.5 text-lg text-text">
+          <Icon name="award" size={22} class="text-brand" />
+          {t('about.credentials.title')}
+        </h3>
+        <ul class="mt-4 space-y-3">
+          {
+            pick(credentials, lang).map((item) => (
+              <li class="flex gap-2.5 text-sm leading-relaxed text-text-muted">
+                <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <CtaBand lang={lang} />
+</Base>

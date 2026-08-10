@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+import { faqs, faqCategories } from '../data/faqs';
+import { faqSchema } from '../lib/schema';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const grouped = faqCategories
+  .map((category) => ({
+    ...category,
+    items: faqs.filter((faq) => faq.category === category.id),
+  }))
+  .filter((group) => group.items.length > 0);
+---
+
+<Base
+  lang={lang}
+  title={t('faq.title')}
+  description={t('faq.description')}
+  schemas={[faqSchema(lang)]}
+>
+  <PageHero
+    eyebrow={t('faq.hero.eyebrow')}
+    title={t('faq.hero.title')}
+    subtitle={t('faq.hero.subtitle')}
+    icon="quote"
+  />
+
+  {
+    grouped.map((group, index) => (
+      <Section
+        id={group.id}
+        tone={index % 2 === 1 ? 'alt' : 'default'}
+        title={t(group.labelKey)}
+        compact
+      >
+        <div class="max-w-3xl">
+          <FaqAccordion items={group.items} lang={lang} />
+        </div>
+      </Section>
+    ))
+  }
+
+  <CtaBand lang={lang} title={t('faq.stillAsking.title')} body={t('faq.stillAsking.body')} />
+</Base>

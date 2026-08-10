@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Icon from '../components/Icon.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+import { testimonials } from '../data/testimonials';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const average = (
+  testimonials.reduce((sum, item) => sum + item.rating, 0) / testimonials.length
+).toFixed(1);
+---
+
+<Base lang={lang} title={t('testimonials.title')} description={t('testimonials.description')}>
+  <PageHero
+    eyebrow={t('testimonials.hero.eyebrow')}
+    title={t('testimonials.hero.title')}
+    subtitle={t('testimonials.hero.subtitle')}
+    icon="quote"
+  >
+    <div class="mt-8 inline-flex items-center gap-3 rounded-full border border-border-soft bg-surface px-5 py-3">
+      <span class="flex items-center gap-0.5 text-accent" aria-hidden="true">
+        {Array.from({ length: 5 }).map(() => <Icon name="star" size={16} />)}
+      </span>
+      <span class="text-sm font-medium text-text">
+        {average} / 5 · {testimonials.length}
+      </span>
+    </div>
+  </PageHero>
+
+  <Section>
+    <div class="grid gap-6 md:grid-cols-2">
+      {testimonials.map((item) => <TestimonialCard testimonial={item} lang={lang} detail="full" />)}
+    </div>
+
+    <p
+      class="mt-10 flex items-start gap-2.5 rounded-2xl border border-border-soft bg-bg-alt p-5 text-sm leading-relaxed text-text-muted"
+    >
+      <Icon name="alert" size={18} class="mt-0.5 shrink-0 text-accent" />
+      <span>{t('testimonials.disclaimer')}</span>
+    </p>
+  </Section>
+
+  <CtaBand lang={lang} />
+</Base>

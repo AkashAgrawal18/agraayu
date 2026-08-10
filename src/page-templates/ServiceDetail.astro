@@ -1,0 +1,258 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import Placeholder from '../components/Placeholder.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import BookingForm from '../components/BookingForm.astro';
+
+import { getService, type Service } from '../data/services';
+import { testimonialsForService } from '../data/testimonials';
+import { serviceSchema, breadcrumbSchema } from '../lib/schema';
+import { localize, pick, useTranslations, type Lang } from '../i18n/utils';
+import { site } from '../config/site';
+
+interface Props {
+  lang: Lang;
+  service: Service;
+}
+
+const { lang, service } = Astro.props;
+const t = useTranslations(lang);
+
+const siteUrl = (Astro.site ?? new URL('http://localhost:4321')).origin;
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+
+const related = service.related
+  .map((slug) => getService(slug))
+  .filter((item): item is Service => Boolean(item));
+
+const quotes = testimonialsForService(service.slug);
+
+const schemas = [
+  serviceSchema(lang, siteUrl, service, pageUrl),
+  breadcrumbSchema([
+    { name: t('nav.home'), url: new URL(localize('/', lang), siteUrl).href },
+    { name: t('nav.services'), url: new URL(localize('/services', lang), siteUrl).href },
+    { name: pick(service.name, lang), url: pageUrl },
+  ]),
+];
+
+const facts = [
+  { icon: 'clock' as const, label: t('services.detail.duration'), value: pick(service.duration, lang) },
+  { icon: 'calendar' as const, label: t('services.detail.course'), value: pick(service.course, lang) },
+  { icon: 'tag' as const, label: t('services.detail.price'), value: pick(service.price, lang) },
+];
+---
+
+<Base
+  lang={lang}
+  title={`${pick(service.name, lang)} — ${site.name}`}
+  description={pick(service.summary, lang)}
+  schemas={schemas}
+>
+  <!-- ── Hero ─────────────────────────────────────────────────────────── -->
+  <section class="border-b border-border-soft bg-bg-alt">
+    <div class="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+      <a
+        href={localize('/services', lang)}
+        class="inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-colors hover:text-brand-hover"
+      >
+        <Icon name="arrowLeft" size={16} />
+        {t('action.backToServices')}
+      </a>
+
+      <div class="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        <div>
+          <span
+            class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand text-brand-contrast"
+            aria-hidden="true"
+          >
+            <Icon name={service.icon} size={28} />
+          </span>
+
+          <h1 class="text-4xl leading-tight text-text sm:text-5xl">{pick(service.name, lang)}</h1>
+          <p class="mt-2 text-sm tracking-[0.16em] text-text-subtle uppercase">{service.sanskrit}</p>
+          <p class="mt-5 font-display text-xl leading-snug text-brand">
+            {pick(service.tagline, lang)}
+          </p>
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-text-muted">
+            {pick(service.summary, lang)}
+          </p>
+
+          <div class="mt-8">
+            <Button href="#book" variant="primary" size="lg" icon="arrowRight">
+              {t('action.book')}
+            </Button>
+          </div>
+        </div>
+
+        <Placeholder
+          icon={service.icon}
+          ratio="4 / 3"
+          label={pick(service.name, lang)}
+          tint="accent"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Quick facts ──────────────────────────────────────────────────── -->
+  <section class="border-b border-border-soft bg-surface">
+    <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <dl class="grid gap-px sm:grid-cols-3">
+        {
+          facts.map((fact) => (
+            <div class="flex items-start gap-3 py-6 sm:px-6">
+              <Icon name={fact.icon} size={20} class="mt-0.5 shrink-0 text-brand" />
+              <div>
+                <dt class="text-xs font-semibold tracking-wide text-text-subtle uppercase">
+                  {fact.label}
+                </dt>
+                <dd class="mt-1 text-sm text-text">{fact.value}</dd>
+              </div>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- ── Overview + indications ───────────────────────────────────────── -->
+  <Section title={t('services.detail.overview')}>
+    <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+      <div class="space-y-5 text-base leading-relaxed text-text-muted sm:text-lg">
+        {pick(service.overview, lang).map((para) => <p>{para}</p>)}
+      </div>
+
+      <div class="space-y-6">
+        <div class="rounded-2xl border border-border-soft bg-surface p-6">
+          <h3 class="flex items-center gap-2.5 text-lg text-text">
+            <Icon name="stethoscope" size={20} class="text-brand" />
+            {t('services.detail.helpsWith')}
+          </h3>
+          <ul class="mt-4 space-y-2.5">
+            {
+              pick(service.helpsWith, lang).map((item) => (
+                <li class="flex gap-2.5 text-sm leading-relaxed text-text-muted">
+                  <Icon name="check" size={16} class="mt-0.5 shrink-0 text-brand" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-border-soft bg-brand-soft p-6">
+          <h3 class="flex items-center gap-2.5 text-lg text-text">
+            <Icon name="sparkles" size={20} class="text-brand" />
+            {t('services.detail.benefits')}
+          </h3>
+          <ul class="mt-4 space-y-2.5">
+            {
+              pick(service.benefits, lang).map((item) => (
+                <li class="flex gap-2.5 text-sm leading-relaxed text-text-muted">
+                  <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- ── Procedure ────────────────────────────────────────────────────── -->
+  <Section tone="alt" title={t('services.detail.procedure')}>
+    <ol class="grid gap-6 sm:grid-cols-2">
+      {
+        service.procedure.map((step, index) => (
+          <li class="rounded-2xl border border-border-soft bg-surface p-6">
+            <span class="font-display text-sm font-semibold text-brand">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3 class="mt-2 text-lg text-text">{pick(step.title, lang)}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-text-muted">{pick(step.body, lang)}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <!-- ── Preparation & aftercare ──────────────────────────────────────── -->
+  <Section>
+    <div class="grid gap-6 md:grid-cols-2">
+      <div class="rounded-2xl border border-border-soft bg-surface p-6 sm:p-8">
+        <h2 class="flex items-center gap-2.5 text-xl text-text">
+          <Icon name="clipboard" size={22} class="text-brand" />
+          {t('services.detail.preparation')}
+        </h2>
+        <ul class="mt-5 space-y-3">
+          {
+            pick(service.preparation, lang).map((item) => (
+              <li class="flex gap-2.5 text-sm leading-relaxed text-text-muted">
+                <Icon name="check" size={16} class="mt-0.5 shrink-0 text-brand" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-border-soft bg-surface p-6 sm:p-8">
+        <h2 class="flex items-center gap-2.5 text-xl text-text">
+          <Icon name="heart" size={22} class="text-terracotta" />
+          {t('services.detail.aftercare')}
+        </h2>
+        <ul class="mt-5 space-y-3">
+          {
+            pick(service.aftercare, lang).map((item) => (
+              <li class="flex gap-2.5 text-sm leading-relaxed text-text-muted">
+                <Icon name="check" size={16} class="mt-0.5 shrink-0 text-terracotta" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- ── Patient quotes ───────────────────────────────────────────────── -->
+  {
+    quotes.length > 0 && (
+      <Section tone="alt" title={t('home.testimonials.title')} compact>
+        <div class="grid gap-6 md:grid-cols-2">
+          {quotes.map((quote) => (
+            <TestimonialCard testimonial={quote} lang={lang} />
+          ))}
+        </div>
+      </Section>
+    )
+  }
+
+  <!-- ── Booking ──────────────────────────────────────────────────────── -->
+  <Section
+    id="book"
+    title={t('services.detail.cta.title')}
+    subtitle={t('services.detail.cta.body')}
+  >
+    <BookingForm lang={lang} preselect={service.slug} />
+  </Section>
+
+  <!-- ── Related ──────────────────────────────────────────────────────── -->
+  {
+    related.length > 0 && (
+      <Section tone="alt" title={t('services.detail.related')} compact>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {related.map((item) => (
+            <ServiceCard service={item} lang={lang} />
+          ))}
+        </div>
+      </Section>
+    )
+  }
+</Base>

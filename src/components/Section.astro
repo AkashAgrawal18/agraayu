@@ -1,0 +1,64 @@
+---
+/**
+ * Standard page section: consistent vertical rhythm, optional tinted background,
+ * and an optional eyebrow / heading / subtitle block above the content.
+ */
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  /** Background treatment. */
+  tone?: 'default' | 'alt' | 'surface';
+  /** Horizontal alignment of the heading block. */
+  align?: 'left' | 'center';
+  id?: string;
+  class?: string;
+  /** Renders the heading as <h1> instead of <h2> — use once per page. */
+  as?: 'h1' | 'h2';
+  /** Tightens the top and bottom padding. */
+  compact?: boolean;
+}
+
+const {
+  eyebrow,
+  title,
+  subtitle,
+  tone = 'default',
+  align = 'left',
+  id,
+  class: className = '',
+  as = 'h2',
+  compact = false,
+} = Astro.props;
+
+const toneClass = {
+  default: 'bg-bg',
+  alt: 'bg-bg-alt',
+  surface: 'bg-surface',
+}[tone];
+
+const padding = compact ? 'py-12 sm:py-16' : 'py-16 sm:py-24';
+const alignClass = align === 'center' ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl';
+const Heading = as;
+---
+
+<section id={id} class={`${toneClass} ${padding} ${className}`}>
+  <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
+    {
+      (eyebrow || title || subtitle) && (
+        <div class={`${alignClass} mb-10 sm:mb-14`}>
+          {eyebrow && (
+            <p class="mb-3 text-xs font-semibold tracking-[0.18em] text-brand uppercase">
+              {eyebrow}
+            </p>
+          )}
+          {title && (
+            <Heading class="text-3xl leading-tight text-text sm:text-4xl">{title}</Heading>
+          )}
+          {subtitle && <p class="mt-4 text-base leading-relaxed text-text-muted sm:text-lg">{subtitle}</p>}
+        </div>
+      )
+    }
+    <slot />
+  </div>
+</section>

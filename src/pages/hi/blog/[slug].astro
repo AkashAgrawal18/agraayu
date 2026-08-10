@@ -1,0 +1,18 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BlogPost from '../../../page-templates/BlogPost.astro';
+import { getCollection } from 'astro:content';
+import { postsForLang, postSlug, relatedPosts } from '../../../lib/blog';
+
+export const getStaticPaths = (async () => {
+  const all = await getCollection('blog');
+  return postsForLang(all, 'hi').map((post) => ({
+    params: { slug: postSlug(post.id) },
+    props: { post, related: relatedPosts(all, post) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post, related } = Astro.props;
+---
+
+<BlogPost lang="hi" post={post} related={related} />

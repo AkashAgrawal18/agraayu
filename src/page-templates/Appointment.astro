@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Icon from '../components/Icon.astro';
+import BookingForm from '../components/BookingForm.astro';
+
+import { whatToBring } from '../data/about';
+import { groupedHours } from '../lib/hours';
+import { site, telHref, formattedAddress } from '../config/site';
+import { pick, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const hours = groupedHours(lang);
+
+const steps = [
+  { title: t('appointment.steps.1.title'), body: t('appointment.steps.1.body') },
+  { title: t('appointment.steps.2.title'), body: t('appointment.steps.2.body') },
+  { title: t('appointment.steps.3.title'), body: t('appointment.steps.3.body') },
+];
+---
+
+<Base lang={lang} title={t('appointment.title')} description={t('appointment.description')}>
+  <PageHero
+    eyebrow={t('appointment.hero.eyebrow')}
+    title={t('appointment.hero.title')}
+    subtitle={t('appointment.hero.subtitle')}
+    icon="calendar"
+  />
+
+  <Section>
+    <div class="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+      <BookingForm lang={lang} />
+
+      <div class="space-y-6">
+        <!-- Steps -->
+        <div class="rounded-2xl border border-border-soft bg-surface p-6">
+          <h2 class="text-lg text-text">{t('appointment.steps.title')}</h2>
+          <ol class="mt-5 space-y-5">
+            {
+              steps.map((step, index) => (
+                <li class="flex gap-4">
+                  <span
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-soft font-display text-sm font-semibold text-brand"
+                    aria-hidden="true"
+                  >
+                    {index + 1}
+                  </span>
+                  <div>
+                    <h3 class="text-sm font-semibold text-text">{step.title}</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-text-muted">{step.body}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <!-- What to bring -->
+        <div class="rounded-2xl border border-border-soft bg-brand-soft p-6">
+          <h2 class="flex items-center gap-2.5 text-lg text-text">
+            <Icon name="clipboard" size={20} class="text-brand" />
+            {t('appointment.bring.title')}
+          </h2>
+          <ul class="mt-4 space-y-2.5">
+            {
+              pick(whatToBring, lang).map((item) => (
+                <li class="flex gap-2.5 text-sm leading-relaxed text-text-muted">
+                  <Icon name="check" size={16} class="mt-0.5 shrink-0 text-brand" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <!-- Contact & hours -->
+        <div class="rounded-2xl border border-border-soft bg-surface p-6">
+          <h2 class="text-lg text-text">{t('footer.contact')}</h2>
+          <address class="mt-4 space-y-3 text-sm not-italic">
+            <p class="flex items-start gap-2.5 text-text-muted">
+              <Icon name="mapPin" size={16} class="mt-0.5 shrink-0 text-brand" />
+              <span>{formattedAddress}</span>
+            </p>
+            <p class="flex items-center gap-2.5">
+              <Icon name="phone" size={16} class="shrink-0 text-brand" />
+              <a href={telHref} class="text-text-muted transition-colors hover:text-brand">
+                {site.phone}
+              </a>
+            </p>
+            <p class="flex items-center gap-2.5">
+              <Icon name="mail" size={16} class="shrink-0 text-brand" />
+              <a
+                href={`mailto:${site.email}`}
+                class="text-text-muted transition-colors hover:text-brand">{site.email}</a
+              >
+            </p>
+          </address>
+
+          <dl class="mt-5 space-y-2 border-t border-border-soft pt-5 text-sm">
+            {
+              hours.map((row) => (
+                <div class="flex justify-between gap-3">
+                  <dt class="text-text-muted">{row.days}</dt>
+                  <dd class="text-text tabular-nums">{row.time}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <!-- Emergency notice -->
+        <div class="rounded-2xl border border-terracotta/30 bg-terracotta-soft p-6">
+          <h2 class="flex items-center gap-2.5 text-base text-text">
+            <Icon name="alert" size={20} class="text-terracotta" />
+            {t('appointment.emergency.title')}
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-text-muted">
+            {t('appointment.emergency.body')}
+          </p>
+        </div>
+      </div>
+    </div>
+  </Section>
+</Base>

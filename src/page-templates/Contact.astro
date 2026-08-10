@@ -1,0 +1,174 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+import { gettingHere } from '../data/about';
+import { groupedHours, closedDays } from '../lib/hours';
+import { site, telHref, formattedAddress, mapEmbedUrl, mapLinkUrl } from '../config/site';
+import { pick, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const hours = groupedHours(lang);
+const closed = closedDays(lang);
+
+const socials = [
+  { href: site.social.facebook, icon: 'facebook' as const, name: 'Facebook' },
+  { href: site.social.instagram, icon: 'instagram' as const, name: 'Instagram' },
+  { href: site.social.youtube, icon: 'youtube' as const, name: 'YouTube' },
+];
+---
+
+<Base lang={lang} title={t('contact.title')} description={t('contact.description')}>
+  <PageHero
+    eyebrow={t('contact.hero.eyebrow')}
+    title={t('contact.hero.title')}
+    subtitle={t('contact.hero.subtitle')}
+    icon="mapPin"
+  />
+
+  <Section>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Address -->
+      <div class="rounded-2xl border border-border-soft bg-surface p-6">
+        <span
+          class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand"
+          aria-hidden="true"
+        >
+          <Icon name="mapPin" size={22} />
+        </span>
+        <h2 class="text-base text-text">{t('contact.address')}</h2>
+        <address class="mt-2 text-sm leading-relaxed text-text-muted not-italic">
+          {formattedAddress}
+        </address>
+        <div class="mt-4">
+          <Button href={mapLinkUrl} variant="ghost" icon="arrowRight" external>
+            {t('action.directions')}
+          </Button>
+        </div>
+      </div>
+
+      <!-- Phone & email -->
+      <div class="rounded-2xl border border-border-soft bg-surface p-6">
+        <span
+          class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand"
+          aria-hidden="true"
+        >
+          <Icon name="phone" size={22} />
+        </span>
+        <h2 class="text-base text-text">{t('contact.phone')}</h2>
+        <ul class="mt-2 space-y-1.5 text-sm">
+          <li>
+            <a href={telHref} class="text-text-muted transition-colors hover:text-brand">
+              {site.phone}
+            </a>
+          </li>
+          {site.phoneAlt && <li class="text-text-muted">{site.phoneAlt}</li>}
+        </ul>
+
+        <h2 class="mt-5 text-base text-text">{t('contact.email')}</h2>
+        <a
+          href={`mailto:${site.email}`}
+          class="mt-2 inline-block text-sm text-text-muted transition-colors hover:text-brand"
+          >{site.email}</a
+        >
+      </div>
+
+      <!-- Hours -->
+      <div class="rounded-2xl border border-border-soft bg-surface p-6">
+        <span
+          class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand"
+          aria-hidden="true"
+        >
+          <Icon name="clock" size={22} />
+        </span>
+        <h2 class="text-base text-text">{t('contact.hours')}</h2>
+        <dl class="mt-3 space-y-2 text-sm">
+          {
+            hours.map((row) => (
+              <div class="flex justify-between gap-3">
+                <dt class="text-text-muted">{row.days}</dt>
+                <dd class="text-text tabular-nums">{row.time}</dd>
+              </div>
+            ))
+          }
+          {
+            closed.length > 0 && (
+              <div class="flex justify-between gap-3 border-t border-border-soft pt-2">
+                <dt class="text-text-muted">{closed.join(', ')}</dt>
+                <dd class="text-text-subtle">{t('contact.hours.closed')}</dd>
+              </div>
+            )
+          }
+        </dl>
+      </div>
+    </div>
+  </Section>
+
+  <!-- ── Map ──────────────────────────────────────────────────────────── -->
+  <Section tone="alt" compact>
+    <div class="overflow-hidden rounded-2xl border border-border-soft bg-surface">
+      <iframe
+        src={mapEmbedUrl}
+        title={t('contact.map.title')}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        class="h-[380px] w-full border-0 sm:h-[460px]"></iframe>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <div class="rounded-2xl border border-border-soft bg-surface p-6">
+        <h2 class="flex items-center gap-2.5 text-lg text-text">
+          <Icon name="arrowRight" size={20} class="text-brand" />
+          {t('contact.reach.title')}
+        </h2>
+        <ul class="mt-4 space-y-2.5">
+          {
+            pick(gettingHere, lang).map((item) => (
+              <li class="flex gap-2.5 text-sm leading-relaxed text-text-muted">
+                <Icon name="check" size={16} class="mt-0.5 shrink-0 text-brand" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-border-soft bg-surface p-6">
+        <h2 class="flex items-center gap-2.5 text-lg text-text">
+          <Icon name="heart" size={20} class="text-brand" />
+          {t('contact.social.title')}
+        </h2>
+        <ul class="mt-4 flex gap-3">
+          {
+            socials.map((social) => (
+              <li>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-soft text-text-muted transition-colors hover:border-brand hover:text-brand"
+                  aria-label={social.name}
+                >
+                  <Icon name={social.icon} size={18} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-4 text-sm leading-relaxed text-text-muted">{site.registration}</p>
+      </div>
+    </div>
+  </Section>
+
+  <CtaBand lang={lang} />
+</Base>

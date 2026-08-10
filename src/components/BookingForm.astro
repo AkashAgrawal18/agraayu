@@ -1,0 +1,318 @@
+---
+import Icon from './Icon.astro';
+import { services } from '../data/services';
+import { doctors } from '../data/doctors';
+import { site, telHref, whatsappUrl } from '../config/site';
+import { pick, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** Pre-selects a therapy, e.g. when linked from a service page. */
+  preselect?: string;
+}
+
+const { lang, preselect } = Astro.props;
+const t = useTranslations(lang);
+
+/**
+ * Labels the client script uses to compose the WhatsApp message. Passing them
+ * as data attributes keeps the script bundled and free of `define:vars`.
+ */
+const messageLabels = {
+  heading: lang === 'hi' ? `अपॉइंटमेंट अनुरोध — ${site.name}` : `Appointment request — ${site.name}`,
+  name: t('appointment.form.name'),
+  phone: t('appointment.form.phone'),
+  service: t('appointment.form.service'),
+  doctor: t('appointment.form.doctor'),
+  date: t('appointment.form.date'),
+  time: t('appointment.form.time'),
+  notes: t('appointment.form.notes'),
+};
+
+const errors = {
+  required: t('appointment.form.errorRequired'),
+  phone: t('appointment.form.errorPhone'),
+};
+
+const fieldClass =
+  'w-full rounded-xl border border-border-soft bg-bg px-4 py-3 text-text placeholder:text-text-subtle transition-colors focus:border-brand focus:outline-none';
+const labelClass = 'mb-2 flex items-baseline gap-2 text-sm font-medium text-text';
+const optionalClass = 'text-xs font-normal text-text-subtle';
+const errorClass = 'mt-1.5 hidden text-sm text-terracotta';
+
+// A simple, non-personal fallback message for the direct WhatsApp link.
+const genericWhatsapp = whatsappUrl(
+  lang === 'hi'
+    ? `नमस्ते, मुझे ${site.name} में अपॉइंटमेंट लेना है।`
+    : `Hello, I would like to book an appointment at ${site.name}.`,
+);
+---
+
+<form
+  id="booking-form"
+  novalidate
+  class="rounded-2xl border border-border-soft bg-surface p-6 sm:p-8"
+  data-whatsapp={site.whatsapp}
+  data-email={site.email}
+  data-labels={JSON.stringify(messageLabels)}
+  data-errors={JSON.stringify(errors)}
+>
+  <h2 class="text-2xl text-text">{t('appointment.form.title')}</h2>
+
+  <div class="mt-6 grid gap-5 sm:grid-cols-2">
+    <div class="sm:col-span-1">
+      <label class={labelClass} for="bf-name">
+        {t('appointment.form.name')}
+        <span class={optionalClass}>({t('appointment.form.required')})</span>
+      </label>
+      <input
+        id="bf-name"
+        name="name"
+        type="text"
+        required
+        autocomplete="name"
+        placeholder={t('appointment.form.namePlaceholder')}
+        class={fieldClass}
+      />
+      <p class={errorClass} data-error-for="name" role="alert"></p>
+    </div>
+
+    <div class="sm:col-span-1">
+      <label class={labelClass} for="bf-phone">
+        {t('appointment.form.phone')}
+        <span class={optionalClass}>({t('appointment.form.required')})</span>
+      </label>
+      <input
+        id="bf-phone"
+        name="phone"
+        type="tel"
+        required
+        inputmode="numeric"
+        autocomplete="tel"
+        placeholder={t('appointment.form.phonePlaceholder')}
+        aria-describedby="bf-phone-hint"
+        class={fieldClass}
+      />
+      <p id="bf-phone-hint" class="mt-1.5 text-xs text-text-subtle">
+        {t('appointment.form.phoneHint')}
+      </p>
+      <p class={errorClass} data-error-for="phone" role="alert"></p>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label class={labelClass} for="bf-service">
+        {t('appointment.form.service')}
+        <span class={optionalClass}>({t('appointment.form.required')})</span>
+      </label>
+      <select id="bf-service" name="service" required class={fieldClass}>
+        <option value="">{t('appointment.form.servicePlaceholder')}</option>
+        {
+          services.map((service) => (
+            <option value={pick(service.name, lang)} selected={preselect === service.slug}>
+              {pick(service.name, lang)}
+            </option>
+          ))
+        }
+      </select>
+      <p class={errorClass} data-error-for="service" role="alert"></p>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label class={labelClass} for="bf-doctor">
+        {t('appointment.form.doctor')}
+        <span class={optionalClass}>({t('appointment.form.optional')})</span>
+      </label>
+      <select id="bf-doctor" name="doctor" class={fieldClass}>
+        <option value="">{t('appointment.form.doctorAny')}</option>
+        {
+          doctors.map((doctor) => (
+            <option value={pick(doctor.name, lang)}>{pick(doctor.name, lang)}</option>
+          ))
+        }
+      </select>
+    </div>
+
+    <div>
+      <label class={labelClass} for="bf-date">
+        {t('appointment.form.date')}
+        <span class={optionalClass}>({t('appointment.form.optional')})</span>
+      </label>
+      <input id="bf-date" name="date" type="date" class={fieldClass} />
+    </div>
+
+    <div>
+      <label class={labelClass} for="bf-time">
+        {t('appointment.form.time')}
+        <span class={optionalClass}>({t('appointment.form.optional')})</span>
+      </label>
+      <select id="bf-time" name="time" class={fieldClass}>
+        <option value="">—</option>
+        <option value={t('appointment.form.timeMorning')}>{t('appointment.form.timeMorning')}</option>
+        <option value={t('appointment.form.timeAfternoon')}>
+          {t('appointment.form.timeAfternoon')}
+        </option>
+        <option value={t('appointment.form.timeEvening')}>{t('appointment.form.timeEvening')}</option>
+      </select>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label class={labelClass} for="bf-notes">
+        {t('appointment.form.notes')}
+        <span class={optionalClass}>({t('appointment.form.optional')})</span>
+      </label>
+      <textarea
+        id="bf-notes"
+        name="notes"
+        rows="4"
+        placeholder={t('appointment.form.notesPlaceholder')}
+        class={`${fieldClass} resize-y`}></textarea>
+    </div>
+  </div>
+
+  <button
+    type="submit"
+    class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-base font-medium text-[#062e18] transition-colors hover:bg-[#1eb959] sm:w-auto"
+  >
+    <Icon name="whatsapp" size={20} />
+    <span data-submit-label>{t('appointment.form.submit')}</span>
+  </button>
+
+  <p class="mt-4 text-sm text-text-muted">
+    {t('appointment.form.emailInstead')}{' '}
+    <a href={`mailto:${site.email}`} class="text-brand underline underline-offset-2"
+      >{site.email}</a
+    >
+  </p>
+
+  <p class="mt-3 flex items-start gap-2 text-xs leading-relaxed text-text-subtle">
+    <Icon name="check" size={14} class="mt-0.5 shrink-0 text-brand" />
+    <span>{t('appointment.form.privacy')}</span>
+  </p>
+
+  <noscript>
+    <div class="mt-6 rounded-xl border border-border-soft bg-bg-alt p-4 text-sm text-text-muted">
+      <p>
+        This form needs JavaScript to open WhatsApp for you. You can still reach us directly:
+      </p>
+      <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+        <a href={telHref} class="text-brand underline">{site.phone}</a>
+        <a href={`mailto:${site.email}`} class="text-brand underline">{site.email}</a>
+        <a href={genericWhatsapp} class="text-brand underline">WhatsApp</a>
+      </p>
+    </div>
+  </noscript>
+</form>
+
+<script>
+  interface MessageLabels {
+    heading: string;
+    name: string;
+    phone: string;
+    service: string;
+    doctor: string;
+    date: string;
+    time: string;
+    notes: string;
+  }
+
+  const form = document.getElementById('booking-form') as HTMLFormElement | null;
+
+  if (form) {
+    const labels: MessageLabels = JSON.parse(form.dataset.labels ?? '{}');
+    const errors: { required: string; phone: string } = JSON.parse(form.dataset.errors ?? '{}');
+    const whatsappNumber = form.dataset.whatsapp ?? '';
+
+    const showError = (field: string, message: string) => {
+      const node = form.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
+      const input = form.elements.namedItem(field) as HTMLInputElement | null;
+      if (node) {
+        node.textContent = message;
+        node.classList.remove('hidden');
+      }
+      input?.setAttribute('aria-invalid', 'true');
+    };
+
+    const clearErrors = () => {
+      form.querySelectorAll<HTMLElement>('[data-error-for]').forEach((node) => {
+        node.textContent = '';
+        node.classList.add('hidden');
+      });
+      form.querySelectorAll('[aria-invalid]').forEach((node) => node.removeAttribute('aria-invalid'));
+    };
+
+    /** Accepts 10-digit Indian mobiles, with or without +91 / 0 prefixes. */
+    const normalisePhone = (raw: string): string | null => {
+      const digits = raw.replace(/\D/g, '').replace(/^(91|0)/, '');
+      return /^[6-9]\d{9}$/.test(digits) ? digits : null;
+    };
+
+    const line = (label: string, value: string) => (value ? `${label}: ${value}\n` : '');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      const data = new FormData(form);
+      const get = (key: string) => String(data.get(key) ?? '').trim();
+
+      const name = get('name');
+      const phoneRaw = get('phone');
+      const service = get('service');
+
+      let firstInvalid: string | null = null;
+
+      if (!name) {
+        showError('name', errors.required);
+        firstInvalid ??= 'name';
+      }
+
+      const phone = normalisePhone(phoneRaw);
+      if (!phoneRaw) {
+        showError('phone', errors.required);
+        firstInvalid ??= 'phone';
+      } else if (!phone) {
+        showError('phone', errors.phone);
+        firstInvalid ??= 'phone';
+      }
+
+      if (!service) {
+        showError('service', errors.required);
+        firstInvalid ??= 'service';
+      }
+
+      if (firstInvalid) {
+        const target = form.elements.namedItem(firstInvalid) as HTMLElement | null;
+        target?.focus();
+        return;
+      }
+
+      const message =
+        `${labels.heading}\n\n` +
+        line(labels.name, name) +
+        line(labels.phone, phone ?? phoneRaw) +
+        line(labels.service, service) +
+        line(labels.doctor, get('doctor')) +
+        line(labels.date, get('date')) +
+        line(labels.time, get('time')) +
+        line(labels.notes, get('notes'));
+
+      window.open(
+        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message.trim())}`,
+        '_blank',
+        'noopener',
+      );
+    });
+
+    // Clear a field's error as soon as the visitor starts correcting it.
+    form.addEventListener('input', (event) => {
+      const target = event.target as HTMLElement;
+      const name = target.getAttribute('name');
+      if (!name) return;
+      const node = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+      if (node && !node.classList.contains('hidden')) {
+        node.classList.add('hidden');
+        target.removeAttribute('aria-invalid');
+      }
+    });
+  }
+</script>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /privacy/
+Disallow: /hi/privacy/
+
+Sitemap: https://www.agraayu.com/sitemap-index.xml
