@@ -126,6 +126,28 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+
+    /* The page scrollbar is hidden by design. Scrolling itself is untouched —
+       wheel, trackpad, touch, keyboard (arrows/space/Page Up/Down) and
+       anchor links all behave exactly as before; only the visual bar is gone.
+       Hiding it also removes the scrollbar gutter, so there is no horizontal
+       shift between pages that scroll and pages that do not. */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* legacy Edge */
+  }
+
+  html::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, newer Edge */
+  }
+
+  /* Opt-in helper for any element that should also hide its own scrollbar. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 
   body {

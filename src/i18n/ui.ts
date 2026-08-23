@@ -38,6 +38,7 @@ const en = {
   'action.viewAllServices': 'View all therapies',
   'action.viewAllPosts': 'Read the journal',
   'action.directions': 'Get directions',
+  'action.viewOnMap': 'View on Google Maps',
   'action.backToBlog': 'Back to the journal',
   'action.backToServices': 'Back to all therapies',
   'action.skip': 'Skip to main content',
@@ -49,7 +50,7 @@ const en = {
   'lang.toHindi': 'इस पृष्ठ को हिन्दी में पढ़ें',
 
   // ── Home ──────────────────────────────────────────────────────────────────
-  'home.title': 'Ayurvedic Clinic & Panchakarma Centre',
+  'home.title': 'Agraayu Holistic Ayurveda & Panchkarma Centre',
   'home.description':
     'A classical Ayurvedic clinic offering Panchakarma, personalised herbal treatment and lifestyle guidance. Consult experienced BAMS and MD (Ayurveda) doctors.',
   'home.hero.eyebrow': 'Rooted in classical Ayurveda',
@@ -122,8 +123,6 @@ const en = {
   'about.facility.title': 'Purpose-built for Panchakarma',
   'about.facility.subtitle':
     'Therapy rooms, a steam chamber, a dedicated Shirodhara suite and an in-house dispensary — all under one roof.',
-  'about.timeline.eyebrow': 'Milestones',
-  'about.timeline.title': 'Our journey so far',
   'about.values.eyebrow': 'Our standards',
   'about.values.title': 'The promises we hold ourselves to',
   'about.credentials.title': 'Registrations & affiliations',
@@ -345,6 +344,7 @@ const hi: Record<keyof typeof en, string> = {
   'action.viewAllServices': 'सभी चिकित्साएँ देखें',
   'action.viewAllPosts': 'सभी लेख पढ़ें',
   'action.directions': 'रास्ता देखें',
+  'action.viewOnMap': 'गूगल मैप पर देखें',
   'action.backToBlog': 'लेखों पर वापस जाएँ',
   'action.backToServices': 'सभी चिकित्साओं पर वापस जाएँ',
   'action.skip': 'मुख्य सामग्री पर जाएँ',
@@ -416,7 +416,7 @@ const hi: Record<keyof typeof en, string> = {
   // ── About ─────────────────────────────────────────────────────────────────
   'about.title': 'क्लिनिक के बारे में',
   'about.description':
-    'अग्रायु आयुर्वेद के बारे में जानें — हमारा दृष्टिकोण, हमारा पंचकर्म केंद्र, हमारे चिकित्सक और हमारे मानक।',
+    'अग्रायु समग्र आयुर्वेद एवं पंचकर्म केंद्र के बारे में जानें — हमारा दृष्टिकोण, हमारा पंचकर्म केंद्र, हमारे चिकित्सक और हमारे मानक।',
   'about.hero.eyebrow': 'हमारे बारे में',
   'about.hero.title': 'बिना जल्दबाज़ी, शास्त्रीय चिकित्सा के लिए बना क्लिनिक',
   'about.hero.subtitle':
@@ -429,8 +429,6 @@ const hi: Record<keyof typeof en, string> = {
   'about.facility.title': 'पंचकर्म के लिए विशेष रूप से निर्मित',
   'about.facility.subtitle':
     'चिकित्सा कक्ष, स्वेदन कक्ष, समर्पित शिरोधारा कक्ष और स्वयं की औषधशाला — सब एक ही स्थान पर।',
-  'about.timeline.eyebrow': 'पड़ाव',
-  'about.timeline.title': 'अब तक की यात्रा',
   'about.values.eyebrow': 'हमारे मानक',
   'about.values.title': 'वे वचन जिनका हम पालन करते हैं',
   'about.credentials.title': 'पंजीकरण एवं संबद्धताएँ',
@@ -464,7 +462,7 @@ const hi: Record<keyof typeof en, string> = {
   // ── Doctors ───────────────────────────────────────────────────────────────
   'doctors.title': 'हमारे आयुर्वेदिक चिकित्सक',
   'doctors.description':
-    'अग्रायु आयुर्वेद के पंजीकृत बीएएमएस एवं एमडी (आयुर्वेद) चिकित्सकों, उनकी विशेषज्ञता एवं परामर्श समय के बारे में जानें।',
+    'अग्रायु समग्र आयुर्वेद एवं पंचकर्म केंद्र के पंजीकृत बीएएमएस एवं एमडी (आयुर्वेद) चिकित्सकों, उनकी विशेषज्ञता एवं परामर्श समय के बारे में जानें।',
   'doctors.hero.eyebrow': 'हमारे चिकित्सक',
   'doctors.hero.title': 'योग्य, पंजीकृत और बिना जल्दबाज़ी',
   'doctors.hero.subtitle':
@@ -481,7 +479,7 @@ const hi: Record<keyof typeof en, string> = {
   // ── Testimonials ──────────────────────────────────────────────────────────
   'testimonials.title': 'रोगियों के अनुभव',
   'testimonials.description':
-    'जानें कि रोगी अग्रायु आयुर्वेद में अपने उपचार के बारे में क्या कहते हैं — पंचकर्म, पुराने दर्द एवं पाचन संबंधी चिकित्सा के अनुभव।',
+    'जानें कि रोगी अग्रायु समग्र आयुर्वेद एवं पंचकर्म केंद्र में अपने उपचार के बारे में क्या कहते हैं — पंचकर्म, पुराने दर्द एवं पाचन संबंधी चिकित्सा के अनुभव।',
   'testimonials.hero.eyebrow': 'रोगियों के अनुभव',
   'testimonials.hero.title': 'हमारे रोगियों के अपने शब्दों में',
   'testimonials.hero.subtitle':
@@ -493,7 +491,7 @@ const hi: Record<keyof typeof en, string> = {
   // ── Gallery ───────────────────────────────────────────────────────────────
   'gallery.title': 'क्लिनिक गैलरी',
   'gallery.description':
-    'अग्रायु आयुर्वेद की एक झलक — परामर्श कक्ष, पंचकर्म चिकित्सा कक्ष, औषधशाला एवं औषधीय उद्यान।',
+    'अग्रायु समग्र आयुर्वेद एवं पंचकर्म केंद्र की एक झलक — परामर्श कक्ष, पंचकर्म चिकित्सा कक्ष, औषधशाला एवं औषधीय उद्यान।',
   'gallery.hero.eyebrow': 'गैलरी',
   'gallery.hero.title': 'क्लिनिक की एक झलक',
   'gallery.hero.subtitle':
@@ -502,7 +500,7 @@ const hi: Record<keyof typeof en, string> = {
   // ── Blog ──────────────────────────────────────────────────────────────────
   'blog.title': 'आयुर्वेद लेख',
   'blog.description':
-    'ऋतुचर्या, आयुर्वेदिक आहार, पंचकर्म एवं दैनिक आदतों पर लेख — अग्रायु आयुर्वेद के चिकित्सकों द्वारा लिखित।',
+    'ऋतुचर्या, आयुर्वेदिक आहार, पंचकर्म एवं दैनिक आदतों पर लेख — अग्रायु समग्र आयुर्वेद एवं पंचकर्म केंद्र के चिकित्सकों द्वारा लिखित।',
   'blog.hero.eyebrow': 'लेख',
   'blog.hero.title': 'आयुर्वेद जिसे आप वास्तव में अपना सकें',
   'blog.hero.subtitle':
@@ -519,7 +517,7 @@ const hi: Record<keyof typeof en, string> = {
   // ── Appointment ───────────────────────────────────────────────────────────
   'appointment.title': 'अपॉइंटमेंट बुक करें',
   'appointment.description':
-    'अग्रायु आयुर्वेद में अपॉइंटमेंट का अनुरोध करें। अपनी जानकारी व्हाट्सएप पर भेजें और हमारा कार्यालय आपका समय निर्धारित कर देगा।',
+    'अग्रायु समग्र आयुर्वेद एवं पंचकर्म केंद्र में अपॉइंटमेंट का अनुरोध करें। अपनी जानकारी व्हाट्सएप पर भेजें और हमारा कार्यालय आपका समय निर्धारित कर देगा।',
   'appointment.hero.eyebrow': 'अपॉइंटमेंट',
   'appointment.hero.title': 'अपना परामर्श बुक करें',
   'appointment.hero.subtitle':
@@ -567,7 +565,7 @@ const hi: Record<keyof typeof en, string> = {
   // ── Contact ───────────────────────────────────────────────────────────────
   'contact.title': 'संपर्क एवं स्थान',
   'contact.description':
-    'आगरा में अग्रायु आयुर्वेद पधारें। हमारा पता, क्लिनिक समय, फ़ोन नंबर और रास्ता यहाँ देखें।',
+    'आगरा में अग्रायु समग्र आयुर्वेद एवं पंचकर्म केंद्र पधारें। हमारा पता, क्लिनिक समय, फ़ोन नंबर और रास्ता यहाँ देखें।',
   'contact.hero.eyebrow': 'संपर्क',
   'contact.hero.title': 'हमसे मिलने आइए',
   'contact.hero.subtitle':
@@ -598,7 +596,7 @@ const hi: Record<keyof typeof en, string> = {
   // ── Privacy ───────────────────────────────────────────────────────────────
   'privacy.title': 'गोपनीयता नीति एवं शर्तें',
   'privacy.description':
-    'अग्रायु आयुर्वेद आपकी जानकारी का उपयोग किस प्रकार करता है, और यह वेबसाइट किन शर्तों पर उपलब्ध है।',
+    'अग्रायु समग्र आयुर्वेद एवं पंचकर्म केंद्र आपकी जानकारी का उपयोग किस प्रकार करता है, और यह वेबसाइट किन शर्तों पर उपलब्ध है।',
   'privacy.hero.eyebrow': 'कानूनी',
   'privacy.hero.title': 'गोपनीयता नीति एवं उपयोग की शर्तें',
   'privacy.lastUpdated': 'अंतिम अद्यतन',

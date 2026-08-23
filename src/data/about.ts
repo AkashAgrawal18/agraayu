@@ -11,12 +11,12 @@ export const stats: { value: string; labelKey: 'home.stats.years' | 'home.stats.
 
 export const story: Localized<string[]> = {
   en: [
-    'Agraayu began in 2009 in two rented rooms above a stationery shop in Civil Lines. There was one consulting table, a second-hand steam cabinet, and Dr. Meera Joshi seeing eleven patients in the first month.',
-    'What the clinic had instead of scale was time. Consultations ran an hour because that is how long a proper Prakriti assessment takes, and word travelled through exactly the channel that matters in a city like Agra — one patient telling another that somebody had finally listened.',
-    'Sixteen years later there are three doctors, six trained therapists, four therapy suites and an in-house dispensary where our own oils and formulations are prepared. The consulting room is bigger. The hour has not changed.',
+    'Agraayu began in 2026 on a rented house in PANDRI. There was one consulting table, a panchkarma therapy room with all the emenities and Dr. Himanshu Agrawal seeing eleven patients in the first month.',
+    'What the clinic had instead of scale was time. Consultations ran an hour because that is how long a proper Prakriti assessment takes, and word travelled through exactly the channel that matters in a city like Raipur — one patient telling another that somebody had finally listened.',
+    '2 months later there are four doctors, The consulting room is bigger. The hour has not changed.',
   ],
   hi: [
-    'अग्रायु का आरंभ 2009 में सिविल लाइंस की एक स्टेशनरी दुकान के ऊपर दो किराए के कमरों से हुआ। एक परामर्श मेज़, एक पुराना स्वेदन यंत्र, और पहले महीने में ग्यारह रोगियों को देखतीं डॉ. मीरा जोशी।',
+    'अग्रायु का आरंभ 2026 में सिविल लाइंस की एक स्टेशनरी दुकान के ऊपर दो किराए के कमरों से हुआ। एक परामर्श मेज़, एक पुराना स्वेदन यंत्र, और पहले महीने में ग्यारह रोगियों को देखतीं डॉ. मीरा जोशी।',
     'क्लिनिक के पास आकार नहीं था, समय था। परामर्श एक घंटे चलता था क्योंकि उचित प्रकृति परीक्षण में उतना समय लगता ही है, और बात उसी माध्यम से फैली जो आगरा जैसे नगर में सबसे महत्वपूर्ण है — एक रोगी का दूसरे को यह बताना कि आख़िरकार किसी ने पूरी बात सुनी।',
     'सोलह वर्ष बाद यहाँ तीन चिकित्सक, छह प्रशिक्षित थेरेपिस्ट, चार चिकित्सा कक्ष तथा एक स्वयं की औषधशाला है जहाँ हमारे अपने तेल एवं योग तैयार होते हैं। परामर्श कक्ष बड़ा हो गया है। वह एक घंटा नहीं बदला।',
   ],
@@ -108,57 +108,6 @@ export const facilityFeatures: { icon: IconName; title: Localized; body: Localiz
   },
 ];
 
-export const timeline: { year: string; title: Localized; body: Localized }[] = [
-  {
-    year: '2009',
-    title: { en: 'The clinic opens', hi: 'क्लिनिक का आरंभ' },
-    body: {
-      en: 'Dr. Meera Joshi begins practice in two rented rooms in Civil Lines with a single consulting table.',
-      hi: 'डॉ. मीरा जोशी सिविल लाइंस के दो किराए के कमरों में एक परामर्श मेज़ के साथ चिकित्सा आरंभ करती हैं।',
-    },
-  },
-  {
-    year: '2013',
-    title: { en: 'Panchakarma unit added', hi: 'पंचकर्म इकाई की स्थापना' },
-    body: {
-      en: 'Two therapy suites and a steam chamber are built, and Dr. Anil Raghav joins from government service.',
-      hi: 'दो चिकित्सा कक्ष एवं स्वेदन कक्ष बनते हैं, और डॉ. अनिल राघव सरकारी सेवा से जुड़ते हैं।',
-    },
-  },
-  {
-    year: '2016',
-    title: { en: 'In-house dispensary', hi: 'स्वयं की औषधशाला' },
-    body: {
-      en: 'The clinic begins preparing its own oils and formulations rather than buying commercial products.',
-      hi: 'क्लिनिक व्यावसायिक उत्पाद खरीदने के स्थान पर अपने तेल एवं योग स्वयं बनाना आरंभ करता है।',
-    },
-  },
-  {
-    year: '2019',
-    title: { en: 'Move to the current premises', hi: 'वर्तमान भवन में स्थानांतरण' },
-    body: {
-      en: 'A purpose-designed building on Tulsi Marg with four therapy suites, a herb garden and a teaching hall.',
-      hi: 'तुलसी मार्ग पर विशेष रूप से बना भवन — चार चिकित्सा कक्ष, औषधीय उद्यान एवं शिक्षण कक्ष सहित।',
-    },
-  },
-  {
-    year: '2021',
-    title: { en: 'Women’s health department', hi: 'स्त्री स्वास्थ्य विभाग' },
-    body: {
-      en: 'Dr. Sneha Varma joins and establishes the PCOS, fertility and Garbha Sanskar programmes.',
-      hi: 'डॉ. स्नेहा वर्मा जुड़ती हैं और पीसीओएस, प्रजनन तथा गर्भ संस्कार कार्यक्रम स्थापित करती हैं।',
-    },
-  },
-  {
-    year: '2024',
-    title: { en: '12,000 patients', hi: '12,000 रोगी' },
-    body: {
-      en: 'The clinic crosses twelve thousand registered patients, with consultations still running a full hour.',
-      hi: 'क्लिनिक बारह हज़ार पंजीकृत रोगियों को पार करता है, और परामर्श आज भी पूरे एक घंटे का है।',
-    },
-  },
-];
-
 export const values: { title: Localized; body: Localized }[] = [
   {
     title: { en: 'No treatment without consultation', hi: 'बिना परामर्श कोई उपचार नहीं' },
@@ -206,15 +155,13 @@ export const values: { title: Localized; body: Localized }[] = [
 
 export const credentials: Localized<string[]> = {
   en: [
-    'Registered with the Board of Indian Medicine, Uttar Pradesh',
+    'Registered with the Board of Indian Medicine, CHHATTISGARH',
     'Recognised AYUSH treatment centre',
-    'Member, All India Ayurvedic Congress',
     'Dispensary compliant with GMP standards for Ayurvedic preparations',
   ],
   hi: [
-    'भारतीय चिकित्सा परिषद, उत्तर प्रदेश में पंजीकृत',
+    'भारतीय चिकित्सा परिषद, छत्तीसगढ में पंजीकृत',
     'मान्यता प्राप्त आयुष चिकित्सा केंद्र',
-    'सदस्य, अखिल भारतीय आयुर्वेद महासम्मेलन',
     'औषधशाला आयुर्वेदिक निर्माण हेतु जीएमपी मानकों के अनुरूप',
   ],
 };
@@ -238,15 +185,15 @@ export const whatToBring: Localized<string[]> = {
 /** Directions, shown on the contact page. */
 export const gettingHere: Localized<string[]> = {
   en: [
-    'Ten minutes by auto from Agra Fort railway station.',
-    'Five minutes’ walk from the Sanjay Place crossing bus stop.',
-    'Free parking for cars and two-wheelers at the rear of the building.',
-    'Ground-floor consultation room and a ramp at the side entrance for wheelchair access.',
+    'Ten minutes by auto from Raipur Railway Station.',
+'Fifteen minutes from Bhatagaon Bus Stop.',
+'Free parking for cars and two-wheelers in front of the building.',
+'Consultation room on the ground floor.',
   ],
   hi: [
-    'आगरा फ़ोर्ट रेलवे स्टेशन से ऑटो द्वारा दस मिनट।',
-    'संजय प्लेस चौराहा बस स्टॉप से पाँच मिनट पैदल।',
-    'भवन के पीछे कार एवं दोपहिया हेतु निःशुल्क पार्किंग।',
-    'भूतल पर परामर्श कक्ष तथा व्हीलचेयर हेतु बग़ल के द्वार पर रैंप।',
+    'रायपुर रेलवे स्टेशन से ऑटो द्वारा दस मिनट।',
+    'भाटागाँव बस स्टॉप से पंद्रह मिनट का रास्ता।',
+    'भवन के सामने कार एवं दोपहिया हेतु निःशुल्क पार्किंग।',
+    'भूतल पर परामर्श कक्ष ।',
   ],
 };

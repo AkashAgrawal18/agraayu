@@ -19,62 +19,38 @@ export interface Doctor {
 
 export const doctors: Doctor[] = [
   {
-    slug: 'dr-meera-joshi',
-    initials: 'MJ',
-    name: { en: 'Dr. Meera Joshi', hi: 'डॉ. मीरा जोशी' },
+    slug: 'dr-himanshu-agrawal',
+    initials: 'HA',
+    name: { en: 'Dr. HIMANSHU AGRAWAL', hi: 'डॉ. हिमांशु अग्रवाल' },
     role: { en: 'Founder & Chief Physician', hi: 'संस्थापक एवं मुख्य चिकित्सक' },
-    qualifications: { en: 'BAMS, MD (Panchakarma)', hi: 'बीएएमएस, एमडी (पंचकर्म)' },
-    registration: 'UP-AY-2004-11827',
-    experienceYears: 21,
+    qualifications: { en: 'BAMS, ACCP (Panchakarma)', hi: 'बीएएमएस, एसीसीपी (पंचकर्म)' },
+    registration: 'CG-AY-2023-05542',
+    experienceYears: 2,
     specialities: {
-      en: ['Panchakarma', 'Chronic skin disorders', 'Autoimmune conditions', 'Women’s health'],
-      hi: ['पंचकर्म', 'पुराने त्वचा रोग', 'स्वप्रतिरक्षित विकार', 'स्त्री रोग'],
+      en: [
+        'Panchakarma',
+        'Joint and spine disorders',
+        'Autoimmune conditions',
+        'gastric disorders',
+        'chronic diseases',
+      ],
+      hi: ['पंचकर्म', 'पुराने जोड़ों के रोग', 'स्वप्रतिरक्षित विकार', 'पाचन संबंधी रोग', 'मनो रोग'],
     },
-    languages: { en: ['Hindi', 'English', 'Marathi'], hi: ['हिन्दी', 'अंग्रेज़ी', 'मराठी'] },
+    languages: { en: ['Hindi', 'English'], hi: ['हिन्दी', 'अंग्रेज़ी'] },
     availability: {
-      en: 'Mon–Fri, 10 am – 2 pm · Sat by appointment',
-      hi: 'सोम–शुक्र, प्रातः 10 – दोपहर 2 · शनिवार अपॉइंटमेंट पर',
+      en: 'Mon–Sat, 9 am – 5 pm',
+      hi: 'सोम–शनि, प्रातः 9 – शाम 5',
     },
     bio: {
       en: [
-        'Dr. Meera Joshi trained at Tilak Ayurved Mahavidyalaya, Pune, and completed her MD in Panchakarma before spending four years at a residential Panchakarma hospital in Kerala — the experience that shaped how therapy is practised at Agraayu today.',
-        'She founded the clinic in 2009 with a single consulting room. Her work focuses on chronic conditions where conventional treatment has stalled: psoriasis, rheumatoid arthritis, and long-standing digestive disorders. She is unusually strict about not prescribing before a full assessment, and equally strict about telling patients when Ayurveda is not the right answer.',
+        'Dr. Himanshu Agrawal completed his BAMS from Bharti Ayurvedic Medical College, Durg. With a strong desire to learn authentic, classical Panchkarma, he went to Nagpur for advanced clinical training under Dr. Dhanraj Gahukar Sir, a renowned practitioner with 40+ years of clinical Panchkarma experience.',
+        'After training and practicing at his hospital for nearly a year, Dr. Himanshu witnessed remarkable results of authentic Ayurvedic treatment.',
+        'Inspired by this experience, he returned to his native Raipur and founded AGRAAYU Holistic Ayurveda & Panchkarma Centre with a vision to bring authentic, classical Ayurveda and Panchkarma to people.',
       ],
       hi: [
-        'डॉ. मीरा जोशी ने तिलक आयुर्वेद महाविद्यालय, पुणे से शिक्षा प्राप्त की और पंचकर्म में एमडी करने के पश्चात चार वर्ष केरल के एक आवासीय पंचकर्म चिकित्सालय में कार्य किया — यही अनुभव आज अग्रायु की चिकित्सा पद्धति का आधार है।',
-        'उन्होंने 2009 में एक ही परामर्श कक्ष से इस क्लिनिक की स्थापना की। उनका कार्य उन पुराने रोगों पर केंद्रित है जहाँ प्रचलित चिकित्सा रुक जाती है: सोरायसिस, आमवात एवं दीर्घकालीन पाचन विकार। वे पूर्ण जाँच से पूर्व औषधि न देने के विषय में अत्यंत कठोर हैं, और यह बताने में भी उतनी ही स्पष्ट कि कब आयुर्वेद उचित उत्तर नहीं है।',
-      ],
-    },
-    quote: {
-      en: 'If I cannot explain to you why you are unwell, I have not finished examining you.',
-      hi: 'यदि मैं आपको यह न समझा सकूँ कि आप अस्वस्थ क्यों हैं, तो मेरी जाँच अभी अधूरी है।',
-    },
-  },
-  {
-    slug: 'dr-anil-raghav',
-    initials: 'AR',
-    name: { en: 'Dr. Anil Raghav', hi: 'डॉ. अनिल राघव' },
-    role: { en: 'Senior Physician — Kayachikitsa', hi: 'वरिष्ठ चिकित्सक — कायचिकित्सा' },
-    qualifications: { en: 'BAMS, MD (Kayachikitsa)', hi: 'बीएएमएस, एमडी (कायचिकित्सा)' },
-    registration: 'UP-AY-2010-20514',
-    experienceYears: 14,
-    specialities: {
-      en: ['Joint and spine disorders', 'Diabetes and metabolic care', 'Respiratory conditions', 'Geriatric care'],
-      hi: ['संधि एवं मेरुदंड विकार', 'मधुमेह एवं चयापचय', 'श्वसन रोग', 'वृद्धावस्था चिकित्सा'],
-    },
-    languages: { en: ['Hindi', 'English', 'Braj'], hi: ['हिन्दी', 'अंग्रेज़ी', 'ब्रज'] },
-    availability: {
-      en: 'Mon–Sat, 3 pm – 7 pm',
-      hi: 'सोम–शनि, अपराह्न 3 – सायं 7',
-    },
-    bio: {
-      en: [
-        'Dr. Anil Raghav handles the clinic’s musculoskeletal and metabolic caseload. He came to Agraayu in 2013 after seven years in government Ayurvedic service, where he ran a district-level joint disorders clinic and saw a volume of cases few private practitioners encounter.',
-        'He is the doctor most patients meet for Kati Basti and Basti courses, and he takes a particular interest in reducing long-term painkiller use in older patients. He co-ordinates the clinic’s diabetes programme with a visiting dietitian.',
-      ],
-      hi: [
-        'डॉ. अनिल राघव क्लिनिक के संधि एवं चयापचय संबंधी रोगियों को देखते हैं। सरकारी आयुर्वेदिक सेवा में सात वर्ष कार्य करने के पश्चात, जहाँ उन्होंने ज़िला स्तरीय संधि रोग क्लिनिक संचालित किया, वे 2013 में अग्रायु से जुड़े।',
-        'कटि बस्ति एवं बस्ति क्रम के लिए अधिकांश रोगी इन्हीं से मिलते हैं। वृद्ध रोगियों में दीर्घकालीन दर्द निवारक दवाओं की मात्रा घटाने में उनकी विशेष रुचि है। वे एक आगंतुक आहार विशेषज्ञ के साथ क्लिनिक का मधुमेह कार्यक्रम संचालित करते हैं।',
+        'डॉ. हिमांशु अग्रवाल ने दुर्ग के भारती आयुर्वेदिक मेडिकल कॉलेज से BAMS की पढ़ाई पूरी की। असली और पारंपरिक पंचकर्म सीखने की गहरी इच्छा के साथ, वे नागपुर गए और डॉ. धनराज गहुकर सर से एडवांस्ड क्लिनिकल ट्रेनिंग ली। डॉ. गहुकर पंचकर्म के क्षेत्र में 40 से ज़्यादा सालों का अनुभव रखने वाले जाने-माने डॉक्टर हैं।',
+        'लगभग एक साल तक उनके अस्पताल में ट्रेनिंग और प्रैक्टिस करने के बाद, डॉ. हिमांशु ने असली आयुर्वेदिक इलाज के शानदार नतीजे देखे।',
+        'इस अनुभव से प्रेरित होकर, वे अपने शहर रायपुर लौट आए और लोगों तक असली, पारंपरिक आयुर्वेद और पंचकर्म पहुँचाने के मकसद से ‘AGRAAYU आयुर्वेदिक पंचकर्म सेंटर’ की शुरुआत की।',
       ],
     },
     quote: {
@@ -83,30 +59,74 @@ export const doctors: Doctor[] = [
     },
   },
   {
-    slug: 'dr-sneha-varma',
-    initials: 'SV',
-    name: { en: 'Dr. Sneha Varma', hi: 'डॉ. स्नेहा वर्मा' },
-    role: { en: 'Physician — Prasuti Tantra & Diet', hi: 'चिकित्सक — प्रसूति तंत्र एवं आहार' },
-    qualifications: { en: 'BAMS, MS (Prasuti Tantra evam Stri Roga)', hi: 'बीएएमएस, एमएस (प्रसूति तंत्र एवं स्त्री रोग)' },
-    registration: 'UP-AY-2016-31946',
-    experienceYears: 9,
+    slug: 'dr-awdhesh-prasad',
+    initials: 'AP',
+    name: { en: 'Dr. Awdhesh Prasad', hi: 'डॉ. अवधेश प्रसाद' },
+    role: { en: 'Senior Physician — Kayachikitsa', hi: 'वरिष्ठ चिकित्सक — कायचिकित्सा' },
+    qualifications: { en: 'BAMS, MD (Dravyaguna)', hi: 'बीएएमएस, एमडी (द्रव्यगुण)' },
+    registration: 'CG-AY-2018-04306',
+    experienceYears: 7,
     specialities: {
-      en: ['PCOS and menstrual disorders', 'Prenatal and postnatal care', 'Fertility support', 'Ayurvedic nutrition'],
-      hi: ['पीसीओएस एवं मासिक धर्म विकार', 'गर्भावस्था एवं प्रसवोत्तर देखभाल', 'प्रजनन सहायता', 'आयुर्वेदिक पोषण'],
+      en: ['Infertility', 'Diabetes and metabolic care', 'Respiratory conditions', 'Geriatric care'],
+      hi: ['बांझपन', 'मधुमेह एवं चयापचय', 'श्वसन रोग', 'वृद्धावस्था चिकित्सा'],
     },
     languages: { en: ['Hindi', 'English'], hi: ['हिन्दी', 'अंग्रेज़ी'] },
     availability: {
-      en: 'Tue–Sat, 11 am – 5 pm',
-      hi: 'मंगल–शनि, प्रातः 11 – सायं 5',
+      en: 'Tue–Fri, 6 pm – 9 pm',
+      hi: 'मंगलवार–शुक्रवार, शाम 6 बजे – रात 9 बजे',
     },
     bio: {
       en: [
-        'Dr. Sneha Varma leads women’s health at the clinic, with a caseload weighted towards PCOS, irregular cycles and fertility support. She also writes the clinic’s dietary protocols — the reason patients here receive food advice specific to their region and season rather than a photocopied chart.',
-        'She runs the Garbha Sanskar programme for expecting mothers and holds a monthly open session on Ayurvedic nutrition, which is free to attend and open to non-patients.',
+        'Dr. Awdhesh Prasad brings 7+ years of Ayurvedic clinical experience to AGRAAYU. He manages a wide range of cases, with a special focus on metabolic disorders, Vaman Karma, and Shodhan therapy for long-standing health imbalances.',
+        'He also coordinates AGRAAYU’s Ayurvedic diabetes care programme, combining classical Ayurvedic principles with personalized treatment.',
       ],
       hi: [
-        'डॉ. स्नेहा वर्मा क्लिनिक में स्त्री स्वास्थ्य विभाग का नेतृत्व करती हैं, जिसमें पीसीओएस, अनियमित मासिक चक्र एवं प्रजनन सहायता प्रमुख हैं। वे क्लिनिक के आहार निर्देश भी तैयार करती हैं — यही कारण है कि यहाँ रोगियों को छपा हुआ चार्ट नहीं, बल्कि उनके क्षेत्र एवं ऋतु के अनुसार आहार सलाह मिलती है।',
-        'वे गर्भवती माताओं हेतु गर्भ संस्कार कार्यक्रम संचालित करती हैं तथा प्रतिमाह आयुर्वेदिक पोषण पर एक खुला सत्र लेती हैं, जो निःशुल्क है और सभी के लिए खुला है।',
+        'डॉ. अवधेश प्रसाद AGRAAYU में 7 साल से ज़्यादा का आयुर्वेदिक क्लिनिकल अनुभव लेकर आए हैं। वे कई तरह के मामलों को संभालते हैं, और मेटाबोलिक विकारों, वमन कर्म, और लंबे समय से चली आ रही स्वास्थ्य संबंधी समस्याओं के लिए शोधन थेरेपी पर खास ध्यान देते हैं।',
+        'वे AGRAAYU के आयुर्वेदिक डायबिटीज़ केयर प्रोग्राम का भी संचालन करते हैं, जिसमें पारंपरिक आयुर्वेदिक सिद्धांतों को हर मरीज़ की ज़रूरतों के हिसाब से इलाज के साथ जोड़ा जाता है।',
+      ],
+    },
+    quote: {
+      en: 'If I cannot explain to you why you are unwell, I have not finished examining you.',
+      hi: 'यदि मैं आपको यह न समझा सकूँ कि आप अस्वस्थ क्यों हैं, तो मेरी जाँच अभी अधूरी है।',
+    },
+  },
+  {
+    slug: 'dr-swati-chandrakar',
+    initials: 'SC',
+    name: { en: 'Dr. Swati Chandrakar', hi: 'डॉ. स्वाति चंद्राकर' },
+    role: { en: 'Physician — Prasuti Tantra & Diet', hi: 'चिकित्सक — प्रसूति तंत्र एवं आहार' },
+    qualifications: { en: 'BAMS, CCP (DHULE, KOPARGAON)', hi: 'बीएएमएस, सीसीपी (धुले, कोपरगांव)' },
+    registration: 'UP-AY-2016-31946',
+    experienceYears: 2,
+    specialities: {
+      en: [
+        'PCOS and menstrual disorders',
+        'Prenatal and postnatal care',
+        'Fertility support',
+        'Ayurvedic nutrition',
+      ],
+      hi: [
+        'पीसीओएस एवं मासिक धर्म विकार',
+        'गर्भावस्था एवं प्रसवोत्तर देखभाल',
+        'प्रजनन सहायता',
+        'आयुर्वेदिक पोषण',
+      ],
+    },
+    languages: { en: ['Hindi', 'English'], hi: ['हिन्दी', 'अंग्रेज़ी'] },
+    availability: {
+      en: 'Mon–Sat, 6 pm – 9 pm',
+      hi: 'सोम से शनि, शाम 6 बजे से रात 9 बजे तक',
+    },
+    bio: {
+      en: [
+        'Vd. Swati Chandrakar is an Ayurvedic physician with 2+ years of clinical experience, specializing in Panchkarma, infertility, gyeanec and chronic disease management.',
+        'She has gained hands-on experience across reputed Ayurvedic Panchkarma centres, working with 500+ patients and developing expertise in conditions such as Skin disorders, varicose veins, PCOD, uterine fibroids, and other chronic disorders.',
+        'At AGRAAYU, she focuses on personalized Ayurvedic care, Shodhan-based treatment, Prakriti assessment, and appropriate diet planning, with a strong emphasis on long-term patient recovery and wellness.',
+      ],
+      hi: [
+        'डॉ. स्वाति चंद्राकर एक आयुर्वेदिक डॉक्टर हैं, जिन्हें 2 साल से ज़्यादा का क्लिनिकल अनुभव है। उन्हें पंचकर्म, इनफर्टिलिटी (बांझपन), गायनेकोलॉजी (महिलाओं से जुड़ी बीमारियों) और पुरानी बीमारियों के इलाज में महारत हासिल है।',
+        'उन्होंने जाने-माने आयुर्वेदिक पंचकर्म सेंटर्स में 500 से ज़्यादा मरीज़ों का इलाज करते हुए व्यावहारिक अनुभव हासिल किया है। उन्हें स्किन की समस्याओं, वैरिकोज़ वेन्स, PCOD, यूटेरिन फाइब्रॉएड और दूसरी पुरानी बीमारियों के इलाज में विशेषज्ञता हासिल है।',
+        'AGRAAYU में, वह हर मरीज़ की ज़रूरतों के हिसाब से आयुर्वेदिक देखभाल, शोधन-आधारित इलाज, प्रकृति का आकलन और सही डाइट प्लानिंग पर ध्यान देती हैं। साथ ही, वह मरीज़ के लंबे समय तक ठीक रहने और सेहतमंद जीवन जीने पर भी खास ज़ोर देती हैं।',
       ],
     },
     quote: {

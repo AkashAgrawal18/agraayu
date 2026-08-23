@@ -8,7 +8,15 @@ import CtaBand from '../components/CtaBand.astro';
 
 import { gettingHere } from '../data/about';
 import { groupedHours, closedDays } from '../lib/hours';
-import { site, telHref, formattedAddress, mapEmbedUrl, mapLinkUrl } from '../config/site';
+import { socialLinks } from '../lib/social';
+import {
+  site,
+  telHref,
+  formattedAddress,
+  mapEmbedUrl,
+  googleMapsUrl,
+  googleDirectionsUrl,
+} from '../config/site';
 import { pick, useTranslations, type Lang } from '../i18n/utils';
 
 interface Props {
@@ -21,11 +29,6 @@ const t = useTranslations(lang);
 const hours = groupedHours(lang);
 const closed = closedDays(lang);
 
-const socials = [
-  { href: site.social.facebook, icon: 'facebook' as const, name: 'Facebook' },
-  { href: site.social.instagram, icon: 'instagram' as const, name: 'Instagram' },
-  { href: site.social.youtube, icon: 'youtube' as const, name: 'YouTube' },
-];
 ---
 
 <Base lang={lang} title={t('contact.title')} description={t('contact.description')}>
@@ -50,8 +53,11 @@ const socials = [
         <address class="mt-2 text-sm leading-relaxed text-text-muted not-italic">
           {formattedAddress}
         </address>
-        <div class="mt-4">
-          <Button href={mapLinkUrl} variant="ghost" icon="arrowRight" external>
+        <div class="mt-4 flex flex-col items-start gap-2">
+          <Button href={googleMapsUrl} variant="ghost" icon="mapPin" iconPosition="left" external>
+            {t('action.viewOnMap')}
+          </Button>
+          <Button href={googleDirectionsUrl} variant="ghost" icon="arrowRight" external>
             {t('action.directions')}
           </Button>
         </div>
@@ -125,6 +131,15 @@ const socials = [
         class="h-[380px] w-full border-0 sm:h-[460px]"></iframe>
     </div>
 
+    <div class="mt-4 flex flex-wrap gap-3">
+      <Button href={googleMapsUrl} variant="primary" icon="mapPin" iconPosition="left" external>
+        {t('action.viewOnMap')}
+      </Button>
+      <Button href={googleDirectionsUrl} variant="secondary" icon="arrowRight" external>
+        {t('action.directions')}
+      </Button>
+    </div>
+
     <div class="mt-8 grid gap-6 md:grid-cols-2">
       <div class="rounded-2xl border border-border-soft bg-surface p-6">
         <h2 class="flex items-center gap-2.5 text-lg text-text">
@@ -150,7 +165,7 @@ const socials = [
         </h2>
         <ul class="mt-4 flex gap-3">
           {
-            socials.map((social) => (
+            socialLinks.map((social) => (
               <li>
                 <a
                   href={social.href}

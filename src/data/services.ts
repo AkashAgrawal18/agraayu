@@ -119,7 +119,7 @@ export const services: Service[] = [
     ],
     duration: { en: '40–60 minutes', hi: '40–60 मिनट' },
     course: { en: 'Review every 3–4 weeks', hi: 'हर 3–4 सप्ताह में पुनः जाँच' },
-    price: { en: '₹700 first visit · ₹400 follow-up', hi: '₹700 पहली भेंट · ₹400 पुनः जाँच' },
+    price: { en: '₹300 first visit · ₹200 follow-up', hi: '₹300 पहली भेंट · ₹200 पुनः जाँच' },
     preparation: {
       en: [
         'Come on a light stomach if possible — pulse reading is clearest before a heavy meal.',

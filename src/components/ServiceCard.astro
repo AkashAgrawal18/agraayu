@@ -35,7 +35,7 @@ const href = localize(`/services/${service.slug}`, lang);
   <div class="mt-5 flex items-center justify-between gap-3 border-t border-border-soft pt-4">
     <span class="text-xs text-text-subtle">{pick(service.duration, lang)}</span>
     <span
-      class="inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-transform duration-200 group-hover:translate-x-0.5"
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-brand pointer-events-none transition-transform duration-200 group-hover:translate-x-0.5"
     >
       {t('action.learnMore')}
       <Icon name="arrowRight" size={16} />

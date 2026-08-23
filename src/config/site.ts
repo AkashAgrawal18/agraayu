@@ -10,57 +10,66 @@
 
 export const site = {
   /** Shown in the header, the footer and every page title. */
-  name: 'Agraayu Ayurveda',
+  name: 'Agraayu Holistic Ayurveda & Panchkarma Centre',
   /** Sits under the logo. Keep it short. */
-  tagline: 'Classical Ayurveda, practised with care',
+  tagline: 'Healing Life, The Ancient Way',
 
   /**
    * Digits only, with country code and no "+", spaces or dashes.
    * This exact value is used to build https://wa.me/<whatsapp> links.
    */
-  whatsapp: '919876543210',
+  whatsapp: '919266210893',
   /** Human-readable, used for the visible tel: link. */
-  phone: '+91 98765 43210',
+  phone: '+91 9266210893',
   /** Second line, e.g. a landline. Set to null to hide it. */
   phoneAlt: '+91 562 400 1234',
-  email: 'care@agraayu.com',
+  email: 'agraayu26@gmail.com',
 
   address: {
-    line1: '12 Tulsi Marg, Civil Lines',
-    line2: 'Near Sanjay Place Crossing',
-    city: 'Agra',
-    state: 'Uttar Pradesh',
-    postalCode: '282002',
+    line1: 'Infront of Makhija Tower, B-6',
+    line2: 'Behind Shyam Plaza, Ravinagar, Pandri',
+    city: 'Raipur',
+    state: 'Chhattisgarh',
+    postalCode: '492004',
     country: 'IN',
     countryName: 'India',
   },
 
   /** Used for the map embed and for the geo tags in structured data. */
   geo: {
-    latitude: 27.1985,
-    longitude: 78.0059,
+    latitude: 21.2489527,
+    longitude: 81.6463616,
   },
+
+  /**
+   * The clinic’s own Google Maps listing. “View on Google Maps” uses this
+   * verbatim so visitors land on the verified business page rather than a bare
+   * pin. The volatile `entry`/`g_ep` session parameters Google appends when you
+   * copy a link are stripped — they expire and are not needed.
+   *
+   * Set to '' to fall back to a plain coordinate pin built from `geo`.
+   */
+  mapsPlaceUrl:
+    'https://www.google.com/maps/place/Agraayu+Panchkarma/@21.2489527,81.6463616,17z/data=!3m1!4b1!4m6!3m5!1s0x3a28dd007e4de95f:0x30c4ae1ddf10ee09!8m2!3d21.2489527!4d81.6463616!16s%2Fg%2F11zblw7j9q',
 
   /**
    * Opening hours. `days` uses schema.org day names so the same array feeds
    * both the visible table and the structured data.
    */
   hours: [
-    { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '19:00' },
-    { days: ['Saturday'], opens: '09:00', closes: '17:00' },
-    { days: ['Sunday'], opens: '10:00', closes: '13:00' },
+    { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '20:00' },
+    { days: ['Sunday'], opens: '11:00', closes: '15:00' },
   ],
 
   social: {
-    facebook: 'https://facebook.com/agraayu',
-    instagram: 'https://instagram.com/agraayu',
-    youtube: 'https://youtube.com/@agraayu',
+    facebook: 'https://www.facebook.com/profile.php?id=61591596716670&sk=about',
+    instagram: 'https://www.instagram.com/agraayu_panchkarma?igsi=M3puOG92MXNobG15',
   },
 
   /** Registration / licence line printed in the footer. */
-  registration: 'Reg. No. AY-UP-2009-4471 · Board of Indian Medicine, Uttar Pradesh',
+  registration: 'Reg. No. AYU-CG-2023-05542 · Board of Indian Medicine, Chhattisgarh',
   /** Year the clinic opened — used for the "since" line and the copyright range. */
-  establishedYear: 2009,
+  establishedYear: 2026,
 
   /** Open Graph fallback image, relative to /public. */
   ogImage: '/og-image.svg',
@@ -86,6 +95,19 @@ export const mapEmbedUrl = (() => {
 
 /** "Open in maps" link for directions. */
 export const mapLinkUrl = `https://www.openstreetmap.org/?mlat=${site.geo.latitude}&mlon=${site.geo.longitude}#map=17/${site.geo.latitude}/${site.geo.longitude}`;
+
+/**
+ * Google Maps links built from the coordinates above. Update `geo` and both
+ * of these follow — there is no map URL hard-coded anywhere else.
+ */
+
+const coordinatePinUrl = `https://www.google.com/maps/search/?api=1&query=${site.geo.latitude}%2C${site.geo.longitude}`;
+
+/** Used by every "View on Google Maps" button. */
+export const googleMapsUrl: string = site.mapsPlaceUrl || coordinatePinUrl;
+
+/** Turn-by-turn directions to the clinic from wherever the visitor is. */
+export const googleDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${site.geo.latitude}%2C${site.geo.longitude}`;
 
 /**
  * Builds a WhatsApp deep link with a pre-filled message.

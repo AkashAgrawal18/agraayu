@@ -36,16 +36,16 @@ const isCurrent = (path: string) => currentPath === path || currentPath.startsWi
     </div>
   </div>
 
-  <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+  <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-5 py-3 sm:px-8">
     <Logo lang={lang} />
 
-    <nav class="hidden items-center gap-1 lg:flex" aria-label={t('nav.sections')}>
+    <nav class="hidden items-center gap-0.5 xl:flex" aria-label={t('nav.sections')}>
       {
         primaryNav.map((item) => (
           <a
             href={localize(item.path, lang)}
             class:list={[
-              'rounded-full px-3.5 py-2 text-sm font-medium transition-colors',
+              'rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors',
               isCurrent(item.path) ? 'bg-brand-soft text-brand' : 'text-text-muted hover:text-brand',
             ]}
             aria-current={isCurrent(item.path) ? 'page' : undefined}
@@ -56,13 +56,13 @@ const isCurrent = (path: string) => currentPath === path || currentPath.startsWi
       }
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex shrink-0 items-center gap-2">
       <LangToggle lang={lang} path={langPath} class="hidden sm:inline-flex" />
       <ThemeToggle lang={lang} />
 
       <a
         href={localize('/appointment', lang)}
-        class="hidden rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-brand-contrast transition-colors hover:bg-brand-hover md:inline-flex"
+        class="hidden rounded-full bg-brand px-5 py-2.5 text-sm font-medium whitespace-nowrap text-brand-contrast transition-colors hover:bg-brand-hover md:inline-flex"
       >
         {t('action.bookShort')}
       </a>
@@ -70,7 +70,7 @@ const isCurrent = (path: string) => currentPath === path || currentPath.startsWi
       <button
         type="button"
         id="menu-button"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-soft text-text-muted transition-colors hover:border-brand hover:text-brand lg:hidden"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-soft text-text-muted transition-colors hover:border-brand hover:text-brand xl:hidden"
         aria-label={t('nav.openMenu')}
         data-label-close={t('nav.closeMenu')}
         aria-expanded="false"
@@ -83,7 +83,7 @@ const isCurrent = (path: string) => currentPath === path || currentPath.startsWi
   </div>
 
   <!-- Mobile navigation -->
-  <div id="mobile-menu" class="hidden border-t border-border-soft bg-bg lg:hidden">
+  <div id="mobile-menu" class="hidden border-t border-border-soft bg-bg xl:hidden">
     <nav class="mx-auto w-full max-w-6xl px-5 py-4 sm:px-8" aria-label={t('nav.sections')}>
       <ul class="flex flex-col gap-1">
         {
@@ -156,7 +156,7 @@ const isCurrent = (path: string) => currentPath === path || currentPath.startsWi
       }
     });
 
-    window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+    window.matchMedia('(min-width: 1280px)').addEventListener('change', (event) => {
       if (event.matches) setOpen(false);
     });
   }

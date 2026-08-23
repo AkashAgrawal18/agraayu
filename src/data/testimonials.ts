@@ -19,21 +19,21 @@ export interface Testimonial {
 
 export const testimonials: Testimonial[] = [
   {
-    id: 'kavita-s',
-    initials: 'KS',
-    name: { en: 'Kavita S.', hi: 'कविता एस.' },
-    location: { en: 'Agra', hi: 'आगरा' },
-    treatedFor: { en: 'Psoriasis', hi: 'सोरायसिस' },
+    id: 'radhadevi-a',
+    initials: 'RA',
+    name: { en: 'Radhadevi Agrawal', hi: 'राधादेवी अग्रवाल' },
+    location: { en: 'Raipur', hi: 'रायपुर' },
+    treatedFor: { en: 'Chronic Productive Cough', hi: 'लंबे समय तक रहने वाली बलगम वाली खांसी' },
     service: 'panchakarma',
     rating: 5,
     featured: true,
     short: {
-      en: 'Fourteen years of psoriasis, and this is the first time anyone asked about my digestion before writing a prescription.',
-      hi: 'चौदह वर्ष से सोरायसिस है, और यह पहली बार हुआ कि किसी ने पर्ची लिखने से पहले मेरे पाचन के बारे में पूछा।',
+      en: 'Four years of Chronic Productive Cough, and this is the first time anyone asked about my digestion before writing a prescription.',
+      hi: 'चार साल से लगातार बलगम वाली खांसी की समस्या है, और यह पहली बार है जब किसी ने दवा लिखने से पहले मेरे पाचन के बारे में पूछा।',
     },
     full: {
-      en: 'I had been managing psoriasis for fourteen years with steroid creams that worked for a few weeks and then stopped. Dr. Joshi spent nearly an hour on my first visit and barely looked at my skin for the first twenty minutes — she asked about my digestion, my sleep, my work. I did a twelve-day Panchakarma programme in the winter and then eight weeks of medicines. The patches on my elbows have not returned in two years. It is not magic and it was not quick, but it is the only thing that has held.',
-      hi: 'चौदह वर्षों से मैं स्टेरॉयड क्रीम से सोरायसिस सँभाल रही थी, जो कुछ सप्ताह काम करती और फिर बंद हो जाती। पहली भेंट में डॉ. जोशी ने लगभग एक घंटा दिया और पहले बीस मिनट तो त्वचा देखी ही नहीं — वे मेरे पाचन, नींद और काम के बारे में पूछती रहीं। शीत ऋतु में मैंने बारह दिन का पंचकर्म किया और फिर आठ सप्ताह औषधि ली। कोहनियों के दाग़ दो वर्ष से नहीं लौटे। यह कोई चमत्कार नहीं था और न ही शीघ्र हुआ, किंतु यही एकमात्र उपचार है जो टिका।',
+      en: 'I sought treatment for my cough at several hospitals in India but did not find complete relief. Then, I took treatment at AGRAAYU for three months. Today, I have found about 90% relief from my cough.',
+      hi: 'अपनी खांसी के इलाज के लिए मैंने भारत के कई अस्पतालों में इलाज करवाया, लेकिन पूरी राहत नहीं मिली। फिर मैंने AGRAAYU में 3 महीने इलाज करवाया। आज मेरी खांसी में लगभग 90% तक राहत है।',
     },
   },
   {

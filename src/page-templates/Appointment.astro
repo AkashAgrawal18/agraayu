@@ -7,7 +7,7 @@ import BookingForm from '../components/BookingForm.astro';
 
 import { whatToBring } from '../data/about';
 import { groupedHours } from '../lib/hours';
-import { site, telHref, formattedAddress } from '../config/site';
+import { site, telHref, formattedAddress, googleMapsUrl } from '../config/site';
 import { pick, useTranslations, type Lang } from '../i18n/utils';
 
 interface Props {
@@ -85,7 +85,15 @@ const steps = [
           <address class="mt-4 space-y-3 text-sm not-italic">
             <p class="flex items-start gap-2.5 text-text-muted">
               <Icon name="mapPin" size={16} class="mt-0.5 shrink-0 text-brand" />
-              <span>{formattedAddress}</span>
+              <a
+                href={googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="transition-colors hover:text-brand"
+                title={t('action.viewOnMap')}
+              >
+                {formattedAddress}
+              </a>
             </p>
             <p class="flex items-center gap-2.5">
               <Icon name="phone" size={16} class="shrink-0 text-brand" />

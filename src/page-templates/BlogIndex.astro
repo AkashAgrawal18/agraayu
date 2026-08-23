@@ -78,7 +78,7 @@ const [lead, ...rest] = posts;
                   {lead.data.description}
                 </p>
 
-                <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-transform duration-200 group-hover:translate-x-0.5">
+                <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand pointer-events-none transition-transform duration-200 group-hover:translate-x-0.5">
                   {t('action.readMore')}
                   <Icon name="arrowRight" size={16} />
                 </span>
@@ -125,7 +125,7 @@ const [lead, ...rest] = posts;
 
                   <div class="mt-5 flex items-center justify-between gap-3 border-t border-border-soft pt-4">
                     <span class="text-xs text-text-subtle">{post.data.author}</span>
-                    <span class="inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-transform duration-200 group-hover:translate-x-0.5">
+                    <span class="inline-flex items-center gap-1.5 text-sm font-medium text-brand pointer-events-none transition-transform duration-200 group-hover:translate-x-0.5">
                       {t('action.readMore')}
                       <Icon name="arrowRight" size={16} />
                     </span>
