@@ -1,9 +1,10 @@
 ---
+import { Image } from 'astro:assets';
+
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
-import Placeholder from '../components/Placeholder.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import DoctorCard from '../components/DoctorCard.astro';
 import TestimonialCard from '../components/TestimonialCard.astro';
@@ -13,11 +14,14 @@ import { featuredServices } from '../data/services';
 import { doctors } from '../data/doctors';
 import { featuredTestimonials } from '../data/testimonials';
 import { doshas } from '../data/doshas';
-import { stats, philosophy } from '../data/about';
+import { philosophy } from '../data/about';
 import { getCollection } from 'astro:content';
 
 import { localize, pick, useTranslations, formatDate, type Lang } from '../i18n/utils';
 import { postsForLang, postSlug, readingTime } from '../lib/blog';
+
+import heroImage from '../assets/marketing/mockup-clinic-exterior-render.jpg';
+import corridorImage from '../assets/brand/brand-letterhead-header.jpg';
 
 interface Props {
   lang: Lang;
@@ -25,6 +29,9 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+// The homepage previews three doctors; /doctors/ lists everyone.
+const featuredDoctors = doctors.slice(0, 3);
 
 const allPosts = await getCollection('blog');
 const latestPosts = postsForLang(allPosts, lang).slice(0, 3);
@@ -72,37 +79,25 @@ const tintClasses = {
       </div>
 
       <div class="relative">
-        <Placeholder
-          icon="droni"
-          ratio="4 / 5"
-          label={lang === 'hi' ? 'क्लिनिक का चित्र' : 'Clinic photograph'}
-          class="w-full"
-        />
         <div
-          class="absolute -bottom-6 -left-4 hidden rounded-2xl border border-border-soft bg-surface p-5 shadow-lg shadow-black/5 sm:block"
+          class="overflow-hidden rounded-2xl border border-border-soft bg-bg-alt"
+          style="aspect-ratio: 4 / 5;"
         >
-          <p class="font-display text-3xl font-semibold text-brand">{stats[1]!.value}</p>
-          <p class="mt-1 text-xs text-text-muted">{t(stats[1]!.labelKey)}</p>
+          <Image
+            src={heroImage}
+            alt={
+              lang === 'hi'
+                ? 'अग्रायु के परामर्श कक्ष में चिकित्सक'
+                : 'A doctor at the consultation desk at Agraayu'
+            }
+            width={720}
+            densities={[1, 2]}
+            loading="eager"
+            fetchpriority="high"
+            class="h-full w-full object-cover"
+          />
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ── Stats ────────────────────────────────────────────────────────── -->
-  <section class="border-y border-border-soft bg-surface">
-    <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
-      <dl class="grid grid-cols-2 divide-border-soft lg:grid-cols-4 lg:divide-x">
-        {
-          stats.map((stat) => (
-            <div class="border-b border-border-soft px-2 py-8 text-center lg:border-b-0 lg:px-6">
-              <dt class="order-2 mt-2 text-sm text-text-muted">{t(stat.labelKey)}</dt>
-              <dd class="order-1 font-display text-3xl font-semibold text-brand sm:text-4xl">
-                {stat.value}
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
     </div>
   </section>
 
@@ -111,12 +106,22 @@ const tintClasses = {
     <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
       <div>
         <p class="text-base leading-relaxed text-text-muted sm:text-lg">{t('home.intro.body')}</p>
-        <Placeholder
-          icon="leaf"
-          ratio="16 / 10"
-          label={lang === 'hi' ? 'औषधीय उद्यान' : 'Herb garden'}
-          class="mt-8"
-        />
+        <div
+          class="mt-8 overflow-hidden rounded-2xl border border-border-soft bg-bg-alt"
+          style="aspect-ratio: 16 / 10;"
+        >
+          <Image
+            src={corridorImage}
+            alt={
+              lang === 'hi'
+                ? 'चिकित्सा कक्षों का गलियारा, प्रत्येक पर उपचार विवरण अंकित'
+                : 'The therapy corridor, each room signed with what the treatment does'
+            }
+            width={900}
+            densities={[1, 2]}
+            class="h-full w-full object-cover"
+          />
+        </div>
       </div>
 
       <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
@@ -225,7 +230,7 @@ const tintClasses = {
     subtitle={t('home.doctors.subtitle')}
   >
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {doctors.map((doctor) => <DoctorCard doctor={doctor} lang={lang} />)}
+      {featuredDoctors.map((doctor) => <DoctorCard doctor={doctor} lang={lang} />)}
     </div>
 
     <div class="mt-10">

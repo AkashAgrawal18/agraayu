@@ -6,6 +6,7 @@ import DoctorCard from '../components/DoctorCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 
 import { doctors } from '../data/doctors';
+import { physiciansSchema } from '../lib/schema';
 import { useTranslations, type Lang } from '../i18n/utils';
 
 interface Props {
@@ -14,9 +15,17 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+const siteUrl = (Astro.site ?? new URL('http://localhost:4321')).origin;
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
 ---
 
-<Base lang={lang} title={t('doctors.title')} description={t('doctors.description')}>
+<Base
+  lang={lang}
+  title={t('doctors.title')}
+  description={t('doctors.description')}
+  schemas={[physiciansSchema(lang, siteUrl, pageUrl)]}
+>
   <PageHero
     eyebrow={t('doctors.hero.eyebrow')}
     title={t('doctors.hero.title')}

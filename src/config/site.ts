@@ -11,6 +11,8 @@
 export const site = {
   /** Shown in the header, the footer and every page title. */
   name: 'Agraayu Holistic Ayurveda & Panchkarma Centre',
+  /** Used as the <title> suffix — the full name eats the ~60 char budget. */
+  shortName: 'Agraayu Ayurveda',
   /** Sits under the logo. Keep it short. */
   tagline: 'Healing Life, The Ancient Way',
 
@@ -22,7 +24,7 @@ export const site = {
   /** Human-readable, used for the visible tel: link. */
   phone: '+91 9266210893',
   /** Second line, e.g. a landline. Set to null to hide it. */
-  phoneAlt: '+91 562 400 1234',
+  phoneAlt: '+91 9754486901',
   email: 'agraayu26@gmail.com',
 
   address: {
@@ -72,7 +74,7 @@ export const site = {
   establishedYear: 2026,
 
   /** Open Graph fallback image, relative to /public. */
-  ogImage: '/og-image.svg',
+  ogImage: '/og-image.jpg',
 } as const;
 
 /** Single-line postal address, used in the footer and structured data. */
@@ -88,7 +90,8 @@ export const telHref = `tel:${site.phone.replace(/[^\d+]/g, '')}`;
 /** OpenStreetMap embed — no API key and no third-party tracker. */
 export const mapEmbedUrl = (() => {
   const { latitude: lat, longitude: lon } = site.geo;
-  const d = 0.008;
+  // Tighter box so the clinic pin dominates the shorter map frame.
+  const d = 0.004;
   const bbox = [lon - d, lat - d / 2, lon + d, lat + d / 2].join('%2C');
   return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat}%2C${lon}`;
 })();

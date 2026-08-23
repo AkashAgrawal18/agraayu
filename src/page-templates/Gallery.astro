@@ -1,11 +1,12 @@
 ---
+import { Image } from 'astro:assets';
+
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
-import Placeholder from '../components/Placeholder.astro';
 import CtaBand from '../components/CtaBand.astro';
 
-import { galleryItems } from '../data/gallery';
+import { galleryItems, posterItems } from '../data/gallery';
 import { pick, useTranslations, type Lang } from '../i18n/utils';
 
 interface Props {
@@ -21,7 +22,11 @@ const spanClass = {
   tall: 'sm:row-span-2',
 };
 
+/** Crop each tile to a consistent shape so the grid stays even. */
 const ratioFor = { normal: '4 / 3', wide: '16 / 9', tall: '3 / 4' };
+
+/** Widest the tile ever renders, used to cap the generated image sizes. */
+const widthFor = { normal: 800, wide: 1400, tall: 800 };
 ---
 
 <Base lang={lang} title={t('gallery.title')} description={t('gallery.description')}>
@@ -35,17 +40,50 @@ const ratioFor = { normal: '4 / 3', wide: '16 / 9', tall: '3 / 4' };
   <Section>
     <ul class="grid auto-rows-min gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
-        galleryItems.map((item) => (
+        galleryItems.map((item, index) => (
           <li class={`flex flex-col ${spanClass[item.span]}`}>
             <figure class="flex h-full flex-col overflow-hidden rounded-2xl border border-border-soft bg-surface">
-              <Placeholder
-                icon={item.icon}
-                ratio={ratioFor[item.span]}
-                label={pick(item.title, lang)}
-                class="rounded-none border-0"
-              />
+              <div class="overflow-hidden bg-bg-alt" style={`aspect-ratio: ${ratioFor[item.span]};`}>
+                <Image
+                  src={item.image}
+                  alt={pick(item.title, lang)}
+                  width={widthFor[item.span]}
+                  densities={[1, 2]}
+                  loading={index < 3 ? 'eager' : 'lazy'}
+                  class="h-full w-full object-cover"
+                />
+              </div>
               <figcaption class="p-5">
                 <h2 class="text-base text-text">{pick(item.title, lang)}</h2>
+                <p class="mt-1.5 text-sm leading-relaxed text-text-muted">
+                  {pick(item.caption, lang)}
+                </p>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section tone="alt" title={t("gallery.posters.title")} subtitle={t("gallery.posters.subtitle")}>
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        posterItems.map((item) => (
+          <li>
+            <figure class="flex h-full flex-col overflow-hidden rounded-2xl border border-border-soft bg-surface">
+              <div class="flex items-center justify-center bg-bg-alt p-3">
+                <Image
+                  src={item.image}
+                  alt={pick(item.title, lang)}
+                  width={700}
+                  densities={[1, 2]}
+                  loading="lazy"
+                  class="h-auto w-full rounded-lg object-contain"
+                />
+              </div>
+              <figcaption class="p-5">
+                <h3 class="text-base text-text">{pick(item.title, lang)}</h3>
                 <p class="mt-1.5 text-sm leading-relaxed text-text-muted">
                   {pick(item.caption, lang)}
                 </p>

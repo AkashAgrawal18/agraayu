@@ -1,14 +1,6 @@
 import type { Localized } from '../i18n/utils';
 import type { IconName } from '../lib/icons';
 
-/** Headline numbers on the homepage. */
-export const stats: { value: string; labelKey: 'home.stats.years' | 'home.stats.patients' | 'home.stats.therapies' | 'home.stats.rating' }[] = [
-  { value: '16+', labelKey: 'home.stats.years' },
-  { value: '12,000+', labelKey: 'home.stats.patients' },
-  { value: '20+', labelKey: 'home.stats.therapies' },
-  { value: '4.8/5', labelKey: 'home.stats.rating' },
-];
-
 export const story: Localized<string[]> = {
   en: [
     'Agraayu began in 2026 on a rented house in PANDRI. There was one consulting table, a panchkarma therapy room with all the emenities and Dr. Himanshu Agrawal seeing eleven patients in the first month.',
@@ -16,7 +8,7 @@ export const story: Localized<string[]> = {
     '2 months later there are four doctors, The consulting room is bigger. The hour has not changed.',
   ],
   hi: [
-    'अग्रायु का आरंभ 2026 में सिविल लाइंस की एक स्टेशनरी दुकान के ऊपर दो किराए के कमरों से हुआ। एक परामर्श मेज़, एक पुराना स्वेदन यंत्र, और पहले महीने में ग्यारह रोगियों को देखतीं डॉ. मीरा जोशी।',
+    'अग्रायु का आरंभ 2026 में सिविल लाइंस की एक स्टेशनरी दुकान के ऊपर दो किराए के कमरों से हुआ। एक परामर्श मेज़, एक पुराना स्वेदन यंत्र, और पहले महीने में ग्यारह रोगियों को देखतीं डॉ. हिमांशु अग्रवाल।',
     'क्लिनिक के पास आकार नहीं था, समय था। परामर्श एक घंटे चलता था क्योंकि उचित प्रकृति परीक्षण में उतना समय लगता ही है, और बात उसी माध्यम से फैली जो आगरा जैसे नगर में सबसे महत्वपूर्ण है — एक रोगी का दूसरे को यह बताना कि आख़िरकार किसी ने पूरी बात सुनी।',
     'सोलह वर्ष बाद यहाँ तीन चिकित्सक, छह प्रशिक्षित थेरेपिस्ट, चार चिकित्सा कक्ष तथा एक स्वयं की औषधशाला है जहाँ हमारे अपने तेल एवं योग तैयार होते हैं। परामर्श कक्ष बड़ा हो गया है। वह एक घंटा नहीं बदला।',
   ],

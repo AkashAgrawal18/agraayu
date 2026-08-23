@@ -10,7 +10,6 @@ export interface NavItem {
 export const primaryNav: NavItem[] = [
   { path: '/about', labelKey: 'nav.about' },
   { path: '/services', labelKey: 'nav.services' },
-  { path: '/doctors', labelKey: 'nav.doctors' },
   { path: '/gallery', labelKey: 'nav.gallery' },
   { path: '/blog', labelKey: 'nav.blog' },
   { path: '/contact', labelKey: 'nav.contact' },
@@ -18,6 +17,7 @@ export const primaryNav: NavItem[] = [
 
 /** Secondary links, footer only. */
 export const secondaryNav: NavItem[] = [
+  { path: '/doctors', labelKey: 'nav.doctors' },
   { path: '/testimonials', labelKey: 'nav.testimonials' },
   { path: '/faq', labelKey: 'nav.faq' },
   { path: '/appointment', labelKey: 'nav.appointment' },

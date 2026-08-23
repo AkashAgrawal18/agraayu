@@ -1,8 +1,8 @@
 ---
 title: 'What Panchakarma actually is — and what it is not'
 description: 'Panchakarma is sold as a wellness retreat and practised as a medical procedure. The gap between those two things causes real harm.'
-pubDate: 2026-01-24
-author: 'Dr. Meera Joshi'
+pubDate: 2026-08-24
+author: 'Dr. HIMANSHU AGRAWAL'
 tags: ['panchakarma', 'treatment', 'detox']
 ---
 

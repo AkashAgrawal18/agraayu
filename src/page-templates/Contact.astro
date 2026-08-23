@@ -122,67 +122,74 @@ const closed = closedDays(lang);
 
   <!-- ── Map ──────────────────────────────────────────────────────────── -->
   <Section tone="alt" compact>
-    <div class="overflow-hidden rounded-2xl border border-border-soft bg-surface">
-      <iframe
-        src={mapEmbedUrl}
-        title={t('contact.map.title')}
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        class="h-[380px] w-full border-0 sm:h-[460px]"></iframe>
-    </div>
+    {/* Map on the left, the two info cards stacked beside it. Below the lg
+        breakpoint they stack vertically in the same order. */}
+    <div class="grid gap-6 lg:grid-cols-2 lg:items-start">
+      <div>
+        <div class="overflow-hidden rounded-2xl border border-border-soft bg-surface">
+          <iframe
+            src={mapEmbedUrl}
+            title={t('contact.map.title')}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="h-[320px] w-full border-0 sm:h-[380px]"></iframe>
+        </div>
 
-    <div class="mt-4 flex flex-wrap gap-3">
-      <Button href={googleMapsUrl} variant="primary" icon="mapPin" iconPosition="left" external>
-        {t('action.viewOnMap')}
-      </Button>
-      <Button href={googleDirectionsUrl} variant="secondary" icon="arrowRight" external>
-        {t('action.directions')}
-      </Button>
-    </div>
-
-    <div class="mt-8 grid gap-6 md:grid-cols-2">
-      <div class="rounded-2xl border border-border-soft bg-surface p-6">
-        <h2 class="flex items-center gap-2.5 text-lg text-text">
-          <Icon name="arrowRight" size={20} class="text-brand" />
-          {t('contact.reach.title')}
-        </h2>
-        <ul class="mt-4 space-y-2.5">
-          {
-            pick(gettingHere, lang).map((item) => (
-              <li class="flex gap-2.5 text-sm leading-relaxed text-text-muted">
-                <Icon name="check" size={16} class="mt-0.5 shrink-0 text-brand" />
-                <span>{item}</span>
-              </li>
-            ))
-          }
-        </ul>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <Button href={googleMapsUrl} variant="primary" icon="mapPin" iconPosition="left" external>
+            {t('action.viewOnMap')}
+          </Button>
+          <Button href={googleDirectionsUrl} variant="secondary" icon="arrowRight" external>
+            {t('action.directions')}
+          </Button>
+        </div>
       </div>
 
-      <div class="rounded-2xl border border-border-soft bg-surface p-6">
-        <h2 class="flex items-center gap-2.5 text-lg text-text">
-          <Icon name="heart" size={20} class="text-brand" />
-          {t('contact.social.title')}
-        </h2>
-        <ul class="mt-4 flex gap-3">
-          {
-            socialLinks.map((social) => (
-              <li>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-soft text-text-muted transition-colors hover:border-brand hover:text-brand"
-                  aria-label={social.name}
-                >
-                  <Icon name={social.icon} size={18} />
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-        <p class="mt-4 text-sm leading-relaxed text-text-muted">{site.registration}</p>
+      <div class="space-y-6">
+        <div class="rounded-2xl border border-border-soft bg-surface p-6">
+          <h2 class="flex items-center gap-2.5 text-lg text-text">
+            <Icon name="arrowRight" size={20} class="text-brand" />
+            {t('contact.reach.title')}
+          </h2>
+          <ul class="mt-4 space-y-2.5">
+            {
+              pick(gettingHere, lang).map((item) => (
+                <li class="flex gap-2.5 text-sm leading-relaxed text-text-muted">
+                  <Icon name="check" size={16} class="mt-0.5 shrink-0 text-brand" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-border-soft bg-surface p-6">
+          <h2 class="flex items-center gap-2.5 text-lg text-text">
+            <Icon name="heart" size={20} class="text-brand" />
+            {t('contact.social.title')}
+          </h2>
+          <ul class="mt-4 flex gap-3">
+            {
+              socialLinks.map((social) => (
+                <li>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-soft text-text-muted transition-colors hover:border-brand hover:text-brand"
+                    aria-label={social.name}
+                  >
+                    <Icon name={social.icon} size={18} />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-4 text-sm leading-relaxed text-text-muted">{site.registration}</p>
+        </div>
       </div>
     </div>
+
   </Section>
 
   <CtaBand lang={lang} />

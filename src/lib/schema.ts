@@ -1,6 +1,7 @@
 import { site, formattedAddress } from '../config/site';
 import { services } from '../data/services';
 import { faqs } from '../data/faqs';
+import { doctors } from '../data/doctors';
 import { pick, type Lang } from '../i18n/utils';
 
 /**
@@ -128,3 +129,37 @@ export function breadcrumbSchema(items: { name: string; url: string }[]) {
 
 /** Convenience for the contact page: a plain-text address line. */
 export const addressLine = formattedAddress;
+
+/**
+ * Physician entries for the doctors page. Google surfaces these for medical
+ * practices, and each links back to the clinic so the relationship is explicit.
+ */
+export function physiciansSchema(lang: Lang, siteUrl: string, pageUrl: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: doctors.map((doctor, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Physician',
+        name: pick(doctor.name, lang),
+        jobTitle: pick(doctor.role, lang),
+        description: pick(doctor.bio, lang)[0],
+        medicalSpecialty: 'Ayurveda',
+        knowsAbout: pick(doctor.specialities, lang),
+        knowsLanguage: pick(doctor.languages, lang),
+        url: pageUrl,
+        worksFor: { '@id': `${siteUrl}/#clinic` },
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: `${site.address.line1}, ${site.address.line2}`,
+          addressLocality: site.address.city,
+          addressRegion: site.address.state,
+          postalCode: site.address.postalCode,
+          addressCountry: site.address.country,
+        },
+      },
+    })),
+  };
+}

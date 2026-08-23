@@ -1,26 +1,37 @@
+import type { ImageMetadata } from 'astro';
 import type { Localized } from '../i18n/utils';
+
+import drHimanshu from '../assets/doctors/dr-himanshu.jpg';
+import drAwdhesh from '../assets/doctors/dr-awdhesh.jpg';
+import drSwati from '../assets/doctors/dr-swati.jpg';
+import drSanjay from '../assets/doctors/dr-sanjay.jpeg';
 
 export interface Doctor {
   slug: string;
-  /** Initials shown in the portrait placeholder until you add a real photo. */
+  /** Fallback shown only if `photo` is not set. */
   initials: string;
+  /** Portrait. Imported from src/assets so Astro optimises it. */
+  photo?: ImageMetadata;
   name: Localized;
   role: Localized;
   qualifications: Localized;
-  registration: string;
-  experienceYears: number;
+  /** Omit when the number is not to hand. */
+  registration?: string;
+  /** Omit when unknown rather than guessing. */
+  experienceYears?: number;
   specialities: Localized<string[]>;
   languages: Localized<string[]>;
   availability: Localized;
   bio: Localized<string[]>;
-  /** A line the doctor is known for, shown on the card. */
-  quote: Localized;
+  /** A line the doctor is known for. Omit rather than inventing one. */
+  quote?: Localized;
 }
 
 export const doctors: Doctor[] = [
   {
     slug: 'dr-himanshu-agrawal',
     initials: 'HA',
+    photo: drHimanshu,
     name: { en: 'Dr. HIMANSHU AGRAWAL', hi: 'डॉ. हिमांशु अग्रवाल' },
     role: { en: 'Founder & Chief Physician', hi: 'संस्थापक एवं मुख्य चिकित्सक' },
     qualifications: { en: 'BAMS, ACCP (Panchakarma)', hi: 'बीएएमएस, एसीसीपी (पंचकर्म)' },
@@ -61,6 +72,7 @@ export const doctors: Doctor[] = [
   {
     slug: 'dr-awdhesh-prasad',
     initials: 'AP',
+    photo: drAwdhesh,
     name: { en: 'Dr. Awdhesh Prasad', hi: 'डॉ. अवधेश प्रसाद' },
     role: { en: 'Senior Physician — Kayachikitsa', hi: 'वरिष्ठ चिकित्सक — कायचिकित्सा' },
     qualifications: { en: 'BAMS, MD (Dravyaguna)', hi: 'बीएएमएस, एमडी (द्रव्यगुण)' },
@@ -93,10 +105,11 @@ export const doctors: Doctor[] = [
   {
     slug: 'dr-swati-chandrakar',
     initials: 'SC',
+    photo: drSwati,
     name: { en: 'Dr. Swati Chandrakar', hi: 'डॉ. स्वाति चंद्राकर' },
     role: { en: 'Physician — Prasuti Tantra & Diet', hi: 'चिकित्सक — प्रसूति तंत्र एवं आहार' },
     qualifications: { en: 'BAMS, CCP (DHULE, KOPARGAON)', hi: 'बीएएमएस, सीसीपी (धुले, कोपरगांव)' },
-    registration: 'UP-AY-2016-31946',
+    registration: 'CG-AY-2024-05783',
     experienceYears: 2,
     specialities: {
       en: [
@@ -132,6 +145,55 @@ export const doctors: Doctor[] = [
     quote: {
       en: 'Most cycles correct themselves once digestion and sleep are fixed. We start there.',
       hi: 'पाचन और नींद ठीक होते ही अधिकांश मासिक चक्र स्वयं संतुलित हो जाते हैं। हम वहीं से आरंभ करते हैं।',
+    },
+  },
+  {
+    slug: 'dr-sanjay-verma',
+    initials: 'SV',
+    photo: drSanjay,
+    name: { en: 'Dr. Sanjay Verma', hi: 'डॉ. संजय वर्मा' },
+    role: {
+      en: 'Ayurvedic Pediatrician',
+      hi: 'आयुर्वेदिक बाल रोग चिकित्सक',
+    },
+    qualifications: {
+      en: 'MD (Ayurveda) – Kaumarbhritya',
+      hi: 'एमडी (आयुर्वेद) – कौमारभृत्य',
+    },
+    specialities: {
+      en: [
+        'Paediatrics',
+        'Autism spectrum support',
+        'Bala Panchakarma',
+        'Child nutrition and daily routine',
+        'Parent counselling',
+      ],
+      hi: [
+        'बाल रोग',
+        'ऑटिज़्म सहयोग',
+        'बाल पंचकर्म',
+        'बाल आहार एवं दिनचर्या',
+        'माता-पिता काउंसलिंग',
+      ],
+    },
+    languages: { en: ['Hindi', 'English'], hi: ['हिन्दी', 'अंग्रेज़ी'] },
+    availability: {
+      en: 'Sunday, 11 am – 5 pm',
+      hi: 'रविवार, प्रातः 11 – सायं 5',
+    },
+    bio: {
+      en: [
+        'Dr. Sanjay Verma is an Ayurvedic Pediatrician with postgraduate specialization in Kaumarbhritya (Ayurvedic Pediatrics) from Government Ayurved College, Raipur, Chhattisgarh.',
+        'His approach to child healthcare goes beyond treating an illness. He focuses on the child’s overall growth, development, nutrition, digestion, sleep, behavior, lifestyle and well-being.',
+      ],
+      hi: [
+        'डॉ. संजय वर्मा आयुर्वेदिक बाल रोग चिकित्सक हैं, जिन्होंने शासकीय आयुर्वेद महाविद्यालय, रायपुर, छत्तीसगढ़ से कौमारभृत्य (आयुर्वेदिक बाल रोग) में स्नातकोत्तर विशेषज्ञता प्राप्त की है।',
+        'बाल स्वास्थ्य के प्रति उनका दृष्टिकोण केवल रोग के उपचार तक सीमित नहीं है। वे बच्चे के समग्र विकास, वृद्धि, पोषण, पाचन, नींद, व्यवहार, जीवनशैली एवं समग्र कल्याण पर ध्यान केंद्रित करते हैं।',
+      ],
+    },
+    quote: {
+      en: 'Dedicated to your child’s health, development and happiness.',
+      hi: 'आपके बच्चे के स्वास्थ्य, विकास एवं प्रसन्नता के प्रति समर्पित।',
     },
   },
 ];

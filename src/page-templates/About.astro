@@ -1,13 +1,19 @@
 ---
+import { Image } from 'astro:assets';
+
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import Icon from '../components/Icon.astro';
-import Placeholder from '../components/Placeholder.astro';
 import CtaBand from '../components/CtaBand.astro';
 
-import { story, philosophy, facilityFeatures, values, credentials, stats } from '../data/about';
+import { story, philosophy, facilityFeatures, values, credentials } from '../data/about';
 import { pick, useTranslations, type Lang } from '../i18n/utils';
+
+import buildingImage from '../assets/clinic/clinic-exterior-frontage.jpg';
+import therapyRoomImage from '../assets/clinic/clinic-therapy-room.jpg';
+import dispensaryImage from '../assets/clinic/clinic-dispensary-shelves.jpg';
+import corridorImage from '../assets/clinic/clinic-corridor-therapy-boards.jpg';
 
 interface Props {
   lang: Lang;
@@ -32,22 +38,23 @@ const t = useTranslations(lang);
         {pick(story, lang).map((para) => <p>{para}</p>)}
       </div>
 
-      <div class="space-y-6">
-        <Placeholder
-          icon="sun"
-          ratio="4 / 3"
-          label={lang === 'hi' ? 'क्लिनिक का भवन' : 'The clinic building'}
-        />
-        <dl class="grid grid-cols-2 gap-4">
-          {
-            stats.map((stat) => (
-              <div class="rounded-2xl border border-border-soft bg-surface p-5 text-center">
-                <dd class="font-display text-2xl font-semibold text-brand">{stat.value}</dd>
-                <dt class="mt-1 text-xs text-text-muted">{t(stat.labelKey)}</dt>
-              </div>
-            ))
-          }
-        </dl>
+      <div>
+        <div
+          class="overflow-hidden rounded-2xl border border-border-soft bg-bg-alt"
+          style="aspect-ratio: 4 / 3;"
+        >
+          <Image
+            src={buildingImage}
+            alt={
+              lang === 'hi'
+                ? 'पंडरी, रायपुर में अग्रायु क्लिनिक का भवन'
+                : 'The Agraayu clinic building in Pandri, Raipur'
+            }
+            width={720}
+            densities={[1, 2]}
+            class="h-full w-full object-cover"
+          />
+        </div>
       </div>
     </div>
   </Section>
@@ -80,6 +87,51 @@ const t = useTranslations(lang);
     title={t('about.facility.title')}
     subtitle={t('about.facility.subtitle')}
   >
+    <ul class="mb-10 grid gap-4 sm:grid-cols-3">
+      {
+        [
+          {
+            image: therapyRoomImage,
+            ratio: '3 / 4',
+            alt: {
+              en: 'A therapy room with a wooden Droni table and the Shirodhara stand above it',
+              hi: 'काष्ठ द्रोणी एवं ऊपर शिरोधारा यंत्र युक्त चिकित्सा कक्ष',
+            },
+          },
+          {
+            image: dispensaryImage,
+            ratio: '3 / 4',
+            alt: {
+              en: 'The in-house dispensary, with classical formulations on the shelves',
+              hi: 'स्वयं की औषधशाला, अलमारियों में शास्त्रीय औषधियाँ',
+            },
+          },
+          {
+            image: corridorImage,
+            ratio: '3 / 4',
+            alt: {
+              en: 'The corridor outside the therapy rooms, each signed with what the treatment does',
+              hi: 'चिकित्सा कक्षों के बाहर का गलियारा, प्रत्येक पर उपचार विवरण अंकित',
+            },
+          },
+        ].map((item) => (
+          <li
+            class="overflow-hidden rounded-2xl border border-border-soft bg-bg-alt"
+            style={`aspect-ratio: ${item.ratio};`}
+          >
+            <Image
+              src={item.image}
+              alt={pick(item.alt, lang)}
+              width={520}
+              densities={[1, 2]}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </li>
+        ))
+      }
+    </ul>
+
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
         facilityFeatures.map((feature) => (

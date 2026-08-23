@@ -97,7 +97,7 @@ folder, and the URL from the filename.
 title: 'Your title'
 description: 'One or two sentences — used on cards and in search results.'
 pubDate: 2026-04-12
-author: 'Dr. Meera Joshi'
+author: 'Dr. HIMANSHU AGRAWAL'
 tags: ['diet', 'seasons']
 draft: false
 ---

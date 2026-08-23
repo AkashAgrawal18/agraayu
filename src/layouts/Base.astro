@@ -50,7 +50,10 @@ const pathname = Astro.url.pathname;
 const canonical = new URL(pathname, siteUrl).href;
 const imageUrl = new URL(image, siteUrl).href;
 
-const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
+// Search engines truncate around 60 characters, so append the brand only when
+// there is room for it — long article titles stand on their own.
+const fullTitle =
+  title === site.name || title.length > 60 ? title : `${title} · ${site.shortName}`;
 const neutralPath = stripLang(pathname);
 
 const enAlternate = langPath ? localize(langPath, 'en') : alternatePath(pathname, 'en');
@@ -74,11 +77,21 @@ const jsonLd = [clinicSchema(lang, siteUrl), ...schemas];
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+    />
+    <meta name="geo.region" content="IN-CT" />
+    <meta name="geo.placename" content={site.address.city} />
 
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {/* /favicon.ico is requested by convention even when it is not linked —
+        a 404 there is the usual reason a favicon fails to appear. */}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#2f6349" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1613" media="(prefers-color-scheme: dark)" />
@@ -90,6 +103,9 @@ const jsonLd = [clinicSchema(lang, siteUrl), ...schemas];
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.name} />
     <meta property="og:locale" content={lang === 'hi' ? 'hi_IN' : 'en_IN'} />
     <meta property="og:locale:alternate" content={lang === 'hi' ? 'en_IN' : 'hi_IN'} />
 
@@ -98,6 +114,7 @@ const jsonLd = [clinicSchema(lang, siteUrl), ...schemas];
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={site.name} />
 
     <!--
       Applies the saved theme before first paint so there is no flash of the

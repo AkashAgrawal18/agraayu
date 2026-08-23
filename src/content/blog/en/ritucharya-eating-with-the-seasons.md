@@ -1,8 +1,8 @@
 ---
 title: 'Ritucharya: why the same food helps you in January and harms you in June'
 description: 'Seasonal eating in Ayurveda is not a preference. Here is which dosha accumulates in each season in north India, and what to change.'
-pubDate: 2025-12-09
-author: 'Dr. Sneha Varma'
+pubDate: 2026-07-29
+author: 'Dr. Swati Chandrakar'
 tags: ['diet', 'seasons', 'lifestyle']
 ---
 

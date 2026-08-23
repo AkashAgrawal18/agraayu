@@ -50,20 +50,38 @@ const hours = groupedHours(lang);
         <h2 id="footer-nav-heading" class="text-sm font-semibold tracking-wide text-text uppercase">
           {t('nav.sections')}
         </h2>
-        <ul class="mt-4 space-y-2.5 text-sm">
-          {
-            [...primaryNav, ...secondaryNav].map((item) => (
-              <li>
-                <a
-                  href={localize(item.path, lang)}
-                  class="text-text-muted transition-colors hover:text-brand"
-                >
-                  {t(item.labelKey)}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+        {/* Two short columns rather than one ten-item list, so the footer
+            does not run taller than everything beside it. */}
+        <div class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+          <ul class="space-y-2.5">
+            {
+              primaryNav.map((item) => (
+                <li>
+                  <a
+                    href={localize(item.path, lang)}
+                    class="text-text-muted transition-colors hover:text-brand"
+                  >
+                    {t(item.labelKey)}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <ul class="space-y-2.5">
+            {
+              secondaryNav.map((item) => (
+                <li>
+                  <a
+                    href={localize(item.path, lang)}
+                    class="text-text-muted transition-colors hover:text-brand"
+                  >
+                    {t(item.labelKey)}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       </nav>
 
       <!-- Hours -->

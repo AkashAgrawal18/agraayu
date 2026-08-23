@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+
 import Icon from './Icon.astro';
 import type { Doctor } from '../data/doctors';
 import { pick, useTranslations, type Lang } from '../i18n/utils';
@@ -16,12 +18,24 @@ const t = useTranslations(lang);
 
 <article class="flex h-full flex-col rounded-2xl border border-border-soft bg-surface p-6">
   <div class="flex items-start gap-4">
-    <div
-      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-soft font-display text-xl font-semibold text-brand"
-      aria-hidden="true"
-    >
-      {doctor.initials}
-    </div>
+    {
+      doctor.photo ? (
+        <Image
+          src={doctor.photo}
+          alt={pick(doctor.name, lang)}
+          width={128}
+          densities={[1, 2]}
+          class="h-16 w-16 shrink-0 rounded-full object-cover object-top ring-2 ring-brand-soft"
+        />
+      ) : (
+        <div
+          class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-soft font-display text-xl font-semibold text-brand"
+          aria-hidden="true"
+        >
+          {doctor.initials}
+        </div>
+      )
+    }
     <div class="min-w-0">
       <h3 class="text-lg text-text">{pick(doctor.name, lang)}</h3>
       <p class="text-sm text-brand">{pick(doctor.role, lang)}</p>
@@ -39,11 +53,13 @@ const t = useTranslations(lang);
     )
   }
 
-  <blockquote
-    class="mt-5 border-l-2 border-brand pl-4 font-display text-[0.95rem] leading-relaxed text-text italic"
-  >
-    “{pick(doctor.quote, lang)}”
-  </blockquote>
+  {
+    doctor.quote && (
+      <blockquote class="mt-5 border-l-2 border-brand pl-4 font-display text-[0.95rem] leading-relaxed text-text italic">
+        “{pick(doctor.quote, lang)}”
+      </blockquote>
+    )
+  }
 
   <dl class="mt-6 grow space-y-3 text-sm">
     <div>
@@ -60,12 +76,18 @@ const t = useTranslations(lang);
     </div>
 
     <div class="flex flex-wrap gap-x-6 gap-y-2 pt-1">
-      <div>
-        <dt class="text-xs font-semibold tracking-wide text-text-subtle uppercase">
-          {t('doctors.label.experience')}
-        </dt>
-        <dd class="mt-1 text-text">{doctor.experienceYears} {t('doctors.years')}</dd>
-      </div>
+      {
+        doctor.experienceYears !== undefined && (
+          <div>
+            <dt class="text-xs font-semibold tracking-wide text-text-subtle uppercase">
+              {t('doctors.label.experience')}
+            </dt>
+            <dd class="mt-1 text-text">
+              {doctor.experienceYears} {t('doctors.years')}
+            </dd>
+          </div>
+        )
+      }
       <div>
         <dt class="text-xs font-semibold tracking-wide text-text-subtle uppercase">
           {t('doctors.label.languages')}
@@ -75,7 +97,7 @@ const t = useTranslations(lang);
     </div>
 
     {
-      detail === 'full' && (
+      detail === 'full' && doctor.registration && (
         <div class="pt-1">
           <dt class="text-xs font-semibold tracking-wide text-text-subtle uppercase">
             {t('doctors.label.registration')}

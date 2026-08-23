@@ -12,7 +12,6 @@ import { getService, type Service } from '../data/services';
 import { testimonialsForService } from '../data/testimonials';
 import { serviceSchema, breadcrumbSchema } from '../lib/schema';
 import { localize, pick, useTranslations, type Lang } from '../i18n/utils';
-import { site } from '../config/site';
 
 interface Props {
   lang: Lang;
@@ -49,7 +48,7 @@ const facts = [
 
 <Base
   lang={lang}
-  title={`${pick(service.name, lang)} — ${site.name}`}
+  title={pick(service.name, lang)}
   description={pick(service.summary, lang)}
   schemas={schemas}
 >

@@ -2,7 +2,7 @@
 title: 'Dinacharya: the daily routine that does more than most medicines'
 description: 'Ayurveda puts more weight on when you do things than on what you take. Here is the classical daily routine, adapted for people with jobs.'
 pubDate: 2026-02-18
-author: 'Dr. Meera Joshi'
+author: 'Dr. HIMANSHU AGRAWAL'
 tags: ['daily routine', 'lifestyle', 'prevention']
 ---
 

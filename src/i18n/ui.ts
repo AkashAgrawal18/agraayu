@@ -58,10 +58,6 @@ const en = {
   'home.hero.subtitle':
     'Personalised Ayurvedic care built around your constitution — authentic Panchakarma therapies, classical herbal formulations and practical daily-life guidance from doctors who take the time to listen.',
   'home.hero.trustNote': 'Consultations in Hindi and English · Same-week appointments',
-  'home.stats.years': 'Years of practice',
-  'home.stats.patients': 'Patients treated',
-  'home.stats.therapies': 'Therapies offered',
-  'home.stats.rating': 'Average patient rating',
 
   'home.intro.eyebrow': 'Why Ayurveda',
   'home.intro.title': 'A 5,000-year-old system, practised the way the texts intended',
@@ -188,6 +184,8 @@ const en = {
     'A look inside Agraayu Ayurveda — our consultation rooms, Panchakarma therapy suites, herb dispensary and healing garden.',
   'gallery.hero.eyebrow': 'Gallery',
   'gallery.hero.title': 'A look inside the clinic',
+  'gallery.posters.title': 'Health awareness posts',
+  'gallery.posters.subtitle': 'What we publish on Facebook and Instagram, in Hindi, for anyone to read.',
   'gallery.hero.subtitle':
     'Calm, clean, and built for treatment. Visitors are welcome to look around before booking anything.',
 
@@ -364,10 +362,6 @@ const hi: Record<keyof typeof en, string> = {
   'home.hero.subtitle':
     'आपकी प्रकृति के अनुसार व्यक्तिगत आयुर्वेदिक चिकित्सा — प्रामाणिक पंचकर्म, शास्त्रीय औषधियाँ और व्यावहारिक दिनचर्या सलाह, ऐसे चिकित्सकों से जो आपकी बात पूरी सुनते हैं।',
   'home.hero.trustNote': 'हिन्दी और अंग्रेज़ी में परामर्श · उसी सप्ताह अपॉइंटमेंट',
-  'home.stats.years': 'वर्षों का अनुभव',
-  'home.stats.patients': 'रोगियों का उपचार',
-  'home.stats.therapies': 'उपलब्ध चिकित्साएँ',
-  'home.stats.rating': 'औसत रोगी रेटिंग',
 
   'home.intro.eyebrow': 'आयुर्वेद क्यों',
   'home.intro.title': '5,000 वर्ष पुरानी पद्धति, जैसी शास्त्रों में बताई गई है',
@@ -494,6 +488,8 @@ const hi: Record<keyof typeof en, string> = {
     'अग्रायु समग्र आयुर्वेद एवं पंचकर्म केंद्र की एक झलक — परामर्श कक्ष, पंचकर्म चिकित्सा कक्ष, औषधशाला एवं औषधीय उद्यान।',
   'gallery.hero.eyebrow': 'गैलरी',
   'gallery.hero.title': 'क्लिनिक की एक झलक',
+  'gallery.posters.title': 'स्वास्थ्य जागरूकता पोस्ट',
+  'gallery.posters.subtitle': 'फ़ेसबुक एवं इंस्टाग्राम पर हिन्दी में प्रकाशित सामग्री, सभी के पढ़ने हेतु।',
   'gallery.hero.subtitle':
     'शांत, स्वच्छ और उपचार के लिए बना हुआ। बुकिंग से पहले आप आकर देख सकते हैं।',
 
