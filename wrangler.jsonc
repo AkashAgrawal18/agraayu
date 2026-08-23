@@ -1,0 +1,24 @@
+{
+  // Cloudflare Workers — Static Assets.
+  //
+  // This site is fully static: `astro build` pre-renders every page and
+  // pre-optimises every image into dist/_astro/*.webp. There is deliberately
+  // no `main` entry and no Astro adapter, so no Worker code runs at request
+  // time and nothing depends on Cloudflare's runtime.
+  //
+  // Why this file matters: when the site is built with an SSR adapter instead,
+  // Astro emits `<img src="/_image?href=...">` and expects a live endpoint to
+  // resize images on demand. Cloudflare Workers cannot run sharp, so that
+  // endpoint 404s and every image breaks — which is exactly what happened.
+  // Keeping the build static avoids the problem rather than working around it.
+  //
+  // Deploy with:  npx wrangler deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "agraayu",
+  "compatibility_date": "2026-08-24",
+  "assets": {
+    "directory": "./dist",
+    // Serves dist/404.html for unknown paths, matching the built 404 page.
+    "not_found_handling": "404-page"
+  }
+}
