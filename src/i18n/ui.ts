@@ -110,7 +110,7 @@ const en = {
   'about.hero.eyebrow': 'About us',
   'about.hero.title': 'A clinic built around unhurried, classical care',
   'about.hero.subtitle':
-    'Agraayu began as a two-room practice and grew into a full Panchakarma centre — without ever changing the thing that mattered most: the time we give each patient.',
+    'Agraayu began when a team of experienced Ayurvedic specialists, having worked across India for several years, recognized a growing need for authentic Panchakarma therapy in Raipur. United by a shared vision of healthier living, they came together to create Agraayu—a space dedicated to traditional Ayurvedic healing, personalized care, and lasting well-being.',
   'about.story.eyebrow': 'Our story',
   'about.story.title': 'How Agraayu started',
   'about.philosophy.eyebrow': 'Our philosophy',
@@ -414,7 +414,7 @@ const hi: Record<keyof typeof en, string> = {
   'about.hero.eyebrow': 'हमारे बारे में',
   'about.hero.title': 'बिना जल्दबाज़ी, शास्त्रीय चिकित्सा के लिए बना क्लिनिक',
   'about.hero.subtitle':
-    'अग्रायु दो कमरों के क्लिनिक से आरंभ होकर एक पूर्ण पंचकर्म केंद्र बना — किंतु सबसे महत्वपूर्ण बात कभी नहीं बदली: वह समय जो हम प्रत्येक रोगी को देते हैं।',
+    'अग्रायु की शुरुआत अनुभवी आयुर्वेद विशेषज्ञों की एक टीम के साथ हुई, जिन्होंने कई वर्षों तक भारत के विभिन्न हिस्सों में कार्य करते हुए रायपुर में प्रामाणिक पंचकर्म चिकित्सा की आवश्यकता को महसूस किया। स्वस्थ और संतुलित जीवन की साझा दृष्टि के साथ, उन्होंने मिलकर अग्रायु की स्थापना की—एक ऐसा स्थान, जो पारंपरिक आयुर्वेदिक चिकित्सा, व्यक्तिगत देखभाल और दीर्घकालिक स्वास्थ्य एवं कल्याण के लिए समर्पित है।',
   'about.story.eyebrow': 'हमारी कहानी',
   'about.story.title': 'अग्रायु की शुरुआत कैसे हुई',
   'about.philosophy.eyebrow': 'हमारा दृष्टिकोण',
