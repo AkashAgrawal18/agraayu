@@ -75,6 +75,29 @@ export const site = {
 
   /** Open Graph fallback image, relative to /public. */
   ogImage: '/og-image.jpg',
+
+  /** Search-focused keywords for local SEO and indexability. */
+  keywords: [
+    'Ayurvedic clinic in Raipur',
+    'best Ayurvedic clinic in Raipur',
+    'Ayurveda clinic in Chhattisgarh',
+    'Panchakarma treatment in Raipur',
+    'best Panchakarma centre in Raipur',
+    'Ayurvedic doctor in Raipur',
+    'Ayurvedic treatment in Raipur',
+    'Ayurveda hospital in Raipur',
+    'Ayurveda for digestion',
+    'Ayurveda for chronic pain',
+    'Ayurveda for stress relief',
+    'Ayurvedic consultation in Raipur',
+    'Herbal medicine clinic in Raipur',
+    'Classical Ayurveda centre',
+    'Ayurvedic wellness centre',
+    'Panchakarma therapy in India',
+    'Ayurvedic healing in Raipur',
+    'Agraayu Ayurveda',
+    'Agraayu Panchkarma',
+  ],
 } as const;
 
 /** Single-line postal address, used in the footer and structured data. */

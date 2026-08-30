@@ -17,6 +17,7 @@ interface Props {
   lang: Lang;
   title: string;
   description: string;
+  keywords?: string[];
   /** Extra JSON-LD blocks for this page, on top of the sitewide clinic schema. */
   schemas?: unknown[];
   ogType?: 'website' | 'article';
@@ -35,6 +36,7 @@ const {
   lang,
   title,
   description,
+  keywords = site.keywords,
   schemas = [],
   ogType = 'website',
   noindex = false,
@@ -76,6 +78,7 @@ const jsonLd = [clinicSchema(lang, siteUrl), ...schemas];
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords.join(', ')} />
     <link rel="canonical" href={canonical} />
     <meta
       name="robots"
