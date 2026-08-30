@@ -235,7 +235,7 @@ copy `dist/` to the web root.
 to the Pages subdomain:
 
 ```js
-site: process.env.SITE_URL ?? 'https://agraayu.pages.dev',
+site: process.env.SITE_URL ?? 'https://agraayu.in',
 ```
 
 When you attach a real domain, set `SITE_URL` in the host's environment variables
